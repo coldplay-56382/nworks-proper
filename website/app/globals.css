@@ -1,0 +1,80 @@
+@theme {
+  --color-navy:        #1B3380;
+  --color-teal:        #00C4B8;
+  --color-periwinkle:  #8B9FE8;
+  --color-near-black:  #0A0F1E;
+  --color-surface:     #F8FAFC;
+  --color-subtle:      #F1F5F9;
+  --color-border:      #E2E8F0;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #1B3380 0%, #2E63D9 45%, #00C4B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient text — on dark bg (lighter version) */
+.gradient-text-bright {
+  background: linear-gradient(135deg, #8B9FE8 0%, #60A5FA 40%, #00C4B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism card (for use on dark bg sections) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+}
+
+/* Gradient border trick */
+.gradient-border {
+  background-image: linear-gradient(white, white),
+                    linear-gradient(135deg, #1B3380, #2E63D9, #00C4B8);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border: 2px solid transparent;
+}
+
+/* Periwinkle eyebrow badge */
+.badge-eyebrow {
+  display: inline-block;
+  background: rgba(139, 159, 232, 0.12);
+  color: #1B3380;
+  border: 1px solid rgba(139, 159, 232, 0.30);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 9999px;
+}
+
+/* Teal badge (for "New", "Popular", etc.) */
+.badge-teal {
+  background: rgba(0, 196, 184, 0.12);
+  color: #007A74;
+  border: 1px solid rgba(0, 196, 184, 0.25);
+}
+
+/* Utility classes for shadows */
+.shadow-card {
+  @apply shadow-[0_2px_8px_rgba(10,_15,_30,_0.06),_0_1px_2px_rgba(10,15,30,0.04)];
+}
+.shadow-card-lg {
+  @apply shadow-[0_8px_32px_rgba(10,_15,_30,_0.10),_0_2px_8px_rgba(10,15,30,0.06)];
+}
+.shadow-teal {
+  @apply shadow-[0_0_32px_rgba(0,_196,_184,_0.20)];
+}
+.shadow-navy {
+  @apply shadow-[0_8px_40px_rgba(27,_51,_128,_0.18)];
+}
+.shadow-glass {
+  @apply shadow-[0_4px_24px_rgba(0,_0,_0,_0.24),inset_0_1px_0_rgba(255,255,255,0.06)];
+}

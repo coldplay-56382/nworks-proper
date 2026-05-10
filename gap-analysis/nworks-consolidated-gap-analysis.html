@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nWorks — Consolidated Competitive Gap Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #ffffff;
+  --bg-soft:   #f6f8fb;
+  --card:      #ffffff;
+  --line:      #e4e7ec;
+  --line-soft: #f0f2f5;
+  --text:      #101828;
+  --text-mid:  #344054;
+  --muted:     #667085;
+  --green:     #3ddc64;
+  --green-dk:  #22b34a;
+  --green-txt: #146c2e;
+  --green-bg:  #eefbf2;
+  --green-brd: #c3e6d0;
+  --purple:    #8b5cf6;
+  --purple-dk: #5b21b6;
+  --purple-bg: rgba(139,92,246,0.07);
+  --purple-brd:rgba(139,92,246,0.25);
+  --navy:      #0f172a;
+  --head:      'Plus Jakarta Sans', sans-serif;
+  --body:      'Inter', sans-serif;
+}
+
+html { font-size: 14px; }
+body { font-family: var(--body); background: var(--bg); color: var(--text); line-height: 1.6; }
+
+/* ── COVER ── */
+.cover {
+  background: linear-gradient(160deg, #0a1628 0%, #0f172a 45%, #131f38 100%);
+  width: 100%;
+  min-height: 297mm;
+  padding: 60px 64px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+  break-after: page;
+}
+.cov-glow-a {
+  position: absolute; top: -120px; right: -80px;
+  width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(circle, #3ddc64 0%, transparent 65%);
+  opacity: 0.09; pointer-events: none;
+}
+.cov-glow-b {
+  position: absolute; bottom: -60px; left: -40px;
+  width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 65%);
+  opacity: 0.1; pointer-events: none;
+}
+.cov-topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 80px; position: relative; z-index: 2;
+}
+.cov-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--head); font-size: 17px; font-weight: 800; color: #fff;
+}
+.cov-logo-mark {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--green); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: #0a1628;
+}
+.cov-conf {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); font-weight: 600;
+}
+.cov-body { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+.cov-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(61,220,100,0.12); border: 1px solid rgba(61,220,100,0.3);
+  border-radius: 100px; padding: 6px 14px;
+  font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: #6ef79b; margin-bottom: 28px; width: fit-content;
+}
+.cov-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #3ddc64; }
+.cov-h1 {
+  font-family: var(--head); font-size: 56px; font-weight: 800;
+  color: #fff; line-height: 1.06; margin-bottom: 20px; max-width: 650px;
+}
+.cov-h1 em { color: var(--green); font-style: normal; }
+.cov-sub {
+  font-size: 15px; color: rgba(255,255,255,0.5); max-width: 500px;
+  line-height: 1.7; margin-bottom: 56px;
+}
+.cov-rule { width: 100%; height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 36px; }
+.cov-meta { display: flex; gap: 48px; }
+.cov-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cov-meta-lbl {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.28); font-weight: 600;
+}
+.cov-meta-val {
+  font-family: var(--head); font-size: 13px; font-weight: 700; color: #fff;
+}
+
+/* ── PAGE WRAPPER ── */
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px 48px; }
+
+/* ── SECTION HEADER ── */
+.sec-eye {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--green-txt); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-eye::before { content: ''; width: 18px; height: 2px; background: var(--green-dk); border-radius: 2px; }
+.sec-title {
+  font-family: var(--head); font-size: 28px; font-weight: 800;
+  color: var(--navy); line-height: 1.15; margin-bottom: 8px;
+}
+.sec-sub { font-size: 13px; color: var(--muted); max-width: 580px; line-height: 1.65; }
+.sec-header { margin-bottom: 24px; }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--green-brd) 0%, transparent 100%);
+  border: none; margin: 36px 0;
+}
+
+/* ── EXEC BOX ── */
+.exec-box {
+  background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 14px; padding: 28px 32px;
+  break-inside: avoid; page-break-inside: avoid;
+  margin-bottom: 14px;
+}
+.exec-box p { font-size: 13px; color: var(--text-mid); line-height: 1.75; margin-bottom: 12px; }
+.exec-box p:last-child { margin-bottom: 0; }
+.exec-box strong { color: var(--green-txt); font-weight: 700; }
+
+/* ── STAT STRIP ── */
+.stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.stat-tile {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 18px 14px; text-align: center;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.st-num {
+  font-family: var(--head); font-size: 34px; font-weight: 800;
+  color: var(--green-txt); line-height: 1; margin-bottom: 5px;
+}
+.st-lbl { font-size: 10px; color: var(--muted); font-weight: 500; }
+
+/* ── MOAT CARDS ── */
+.moat-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; overflow: hidden;
+  break-inside: avoid; page-break-inside: avoid;
+  margin-bottom: 12px;
+}
+.moat-head {
+  background: var(--bg-soft); padding: 18px 22px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.moat-num {
+  width: 32px; height: 32px; min-width: 32px;
+  background: var(--green-bg); border: 1px solid var(--green-brd);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--head); font-size: 12px; font-weight: 700; color: var(--green-txt);
+}
+.moat-title {
+  font-family: var(--head); font-size: 15px; font-weight: 700;
+  color: var(--navy); margin-bottom: 3px; line-height: 1.3;
+}
+.moat-tag {
+  font-size: 10px; font-weight: 600; color: var(--green-txt); letter-spacing: 0.3px;
+}
+.moat-body { padding: 16px 22px 18px; }
+.moat-desc { font-size: 12.5px; color: var(--text-mid); line-height: 1.65; margin-bottom: 12px; }
+.moat-hook {
+  font-size: 12px; font-style: italic; color: var(--green-txt);
+  background: var(--green-bg); border-left: 3px solid var(--green-dk);
+  padding: 10px 14px; border-radius: 0 8px 8px 0;
+  line-height: 1.55; margin-bottom: 12px;
+}
+.comp-tbl { width: 100%; border-collapse: collapse; }
+.comp-tbl th {
+  font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); padding: 6px 10px; text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.comp-tbl td {
+  font-size: 11.5px; color: var(--text-mid); padding: 7px 10px;
+  border-bottom: 1px solid var(--line-soft); line-height: 1.4;
+}
+.comp-tbl td:first-child { color: var(--navy); font-weight: 600; width: 130px; }
+.comp-tbl tr:last-child td { border-bottom: none; }
+
+/* ── GAP CARDS ── */
+.gap-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 18px 20px;
+  break-inside: avoid; page-break-inside: avoid;
+  margin-bottom: 10px;
+}
+.gap-top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; margin-bottom: 8px; gap: 12px;
+}
+.gap-title {
+  font-family: var(--head); font-size: 14px; font-weight: 700;
+  color: var(--navy); line-height: 1.3;
+}
+.gap-owner {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  background: var(--purple-bg); border: 1px solid var(--purple-brd);
+  color: var(--purple-dk); padding: 3px 9px; border-radius: 100px;
+  white-space: nowrap; flex-shrink: 0; align-self: flex-start;
+}
+.gap-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+.gap-sol {
+  font-size: 11.5px; color: var(--green-txt);
+  background: var(--green-bg); border: 1px solid var(--green-brd);
+  padding: 8px 12px; border-radius: 8px; line-height: 1.5;
+}
+
+/* ── ENHANCE CARDS ── */
+.enhance-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; overflow: hidden;
+  break-inside: avoid; page-break-inside: avoid;
+  margin-bottom: 10px;
+}
+.enh-head {
+  background: var(--bg-soft); padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.enh-from { font-size: 11px; font-weight: 600; color: var(--muted); }
+.enh-arrow { font-size: 13px; color: var(--line); }
+.enh-to { font-size: 11px; font-weight: 700; color: var(--green-txt); }
+.enh-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.enh-col { padding: 14px 20px; }
+.enh-col:first-child { border-right: 1px solid var(--line-soft); }
+.enh-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px;
+}
+.enh-text { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+.enh-text-g { font-size: 12px; color: var(--green-txt); line-height: 1.6; }
+
+/* ── MATRIX ── */
+.matrix-wrap { overflow-x: auto; margin: 20px 0; }
+.matrix { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 11px; }
+.matrix th {
+  background: var(--bg-soft); color: var(--muted);
+  font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 9px 10px; text-align: center; border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+.matrix th:first-child { text-align: left; }
+.matrix td {
+  color: var(--text-mid); padding: 8px 10px;
+  border-bottom: 1px solid var(--line-soft); text-align: center;
+}
+.matrix td:first-child {
+  text-align: left; font-weight: 600; color: var(--navy);
+  font-size: 11.5px; white-space: nowrap;
+}
+.matrix .sec-row td {
+  background: var(--green-bg); color: var(--green-txt);
+  font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 6px 10px; border-top: 1px solid var(--green-brd); text-align: left;
+}
+.yes { color: var(--green-dk); font-weight: 700; font-size: 13px; }
+.no  { color: #c9d0db; font-size: 13px; }
+.partial { color: var(--purple); font-size: 11px; font-weight: 600; }
+
+/* ── REC CARDS ── */
+.rec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+.rec-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 20px;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.rec-card.hi { border-color: var(--green-brd); background: var(--green-bg); }
+.rec-num {
+  font-family: var(--head); font-size: 36px; font-weight: 800;
+  color: rgba(0,0,0,0.06); line-height: 1; margin-bottom: 6px;
+}
+.rec-card.hi .rec-num { color: rgba(34,179,74,0.15); }
+.rec-title {
+  font-family: var(--head); font-size: 13px; font-weight: 700;
+  color: var(--navy); margin-bottom: 7px; line-height: 1.3;
+}
+.rec-body { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+/* ── CLOSING BAND ── */
+.closing-band {
+  background: linear-gradient(135deg, #0a1628 0%, #0f172a 50%, #141f38 100%);
+  border-radius: 16px; padding: 44px 48px; margin: 32px 0;
+  position: relative; overflow: hidden;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.closing-band::before {
+  content: ''; position: absolute; top: -120px; right: -60px;
+  width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, #3ddc64 0%, transparent 65%);
+  opacity: 0.08; pointer-events: none;
+}
+.cb-eye {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--green); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.cb-eye::before { content: ''; width: 16px; height: 2px; background: var(--green); border-radius: 2px; }
+.cb-title {
+  font-family: var(--head); font-size: 28px; font-weight: 800;
+  color: #fff; line-height: 1.15; margin-bottom: 12px; max-width: 560px; position: relative;
+}
+.cb-body {
+  font-size: 13px; color: rgba(255,255,255,0.55);
+  max-width: 560px; line-height: 1.7; margin-bottom: 20px; position: relative;
+}
+.cb-contact { font-size: 11px; color: rgba(255,255,255,0.28); font-weight: 500; position: relative; }
+
+/* ── FOOTER ── */
+.doc-footer {
+  text-align: center; padding: 28px 0 36px;
+  border-top: 1px solid var(--line); margin-top: 32px;
+}
+.footer-logo { font-family: var(--head); font-size: 15px; font-weight: 800; color: var(--green-txt); margin-bottom: 5px; }
+.footer-sub { font-size: 11px; color: var(--muted); }
+
+/* ── PRINT ── */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #ffffff; }
+  .cover { page-break-after: always; break-after: page; }
+  .moat-card, .gap-card, .enhance-card, .rec-card,
+  .stat-tile, .exec-box, .closing-band, .stat-strip, .rec-grid {
+    break-inside: avoid !important; page-break-inside: avoid !important;
+  }
+  .wrap { padding: 28px 40px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════ COVER ═══════ -->
+<div class="cover">
+  <div class="cov-glow-a"></div>
+  <div class="cov-glow-b"></div>
+
+  <div class="cov-topbar">
+    <div class="cov-logo">
+      <div class="cov-logo-mark">nW</div>
+      nWorks
+    </div>
+    <div class="cov-conf">Confidential &nbsp;·&nbsp; On5 Solutions &nbsp;·&nbsp; May 2026</div>
+  </div>
+
+  <div class="cov-body">
+    <div class="cov-pill">Strategic Research Report</div>
+    <h1 class="cov-h1">Consolidated<br><em>Competitive</em><br>Gap Analysis</h1>
+    <p class="cov-sub">A thorough review of where nWorks stands against its competitive landscape — what it does better than anyone else, where gaps exist, and what to do about them.</p>
+    <div class="cov-rule"></div>
+    <div class="cov-meta">
+      <div class="cov-meta-item">
+        <span class="cov-meta-lbl">Prepared For</span>
+        <span class="cov-meta-val">On5 Solutions — Founder</span>
+      </div>
+      <div class="cov-meta-item">
+        <span class="cov-meta-lbl">Date</span>
+        <span class="cov-meta-val">May 2026</span>
+      </div>
+      <div class="cov-meta-item">
+        <span class="cov-meta-lbl">Competitors Reviewed</span>
+        <span class="cov-meta-val">10 Platforms</span>
+      </div>
+      <div class="cov-meta-item">
+        <span class="cov-meta-lbl">Sections</span>
+        <span class="cov-meta-val">4 — Moats · Gaps · Enhancements · Roadmap</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ MAIN ═══════ -->
+<div class="wrap">
+
+  <!-- ── EXECUTIVE SUMMARY ── -->
+  <div class="sec-header">
+    <div class="sec-eye">Overview</div>
+    <div class="sec-title">Executive Summary</div>
+    <p class="sec-sub">A direct assessment of where nWorks leads the market, where it currently falls short, and what needs to happen next.</p>
+  </div>
+
+  <div class="exec-box">
+    <p>This report maps nWorks against ten competitors across the Australian workforce management space — specifically Deputy, Connecteam, HumanForce, KeyPay, Roubler, ClockShark, SafetyCulture, When I Work, Samsara, and Workforce.com. The analysis spans product capabilities, compliance depth, field operations, and market positioning.</p>
+    <p>The findings are clear: nWorks holds a <strong>structurally defensible position</strong> in the market that no current competitor fully occupies. The platform's offline-first architecture, Australian Award depth, and native patrol-to-payroll integration are genuinely difficult to replicate — these are architectural decisions, not features that can be bolted on later. That said, several categories — client-facing visibility, open API access, and advanced compliance guardrails — represent real gaps that show up as friction in the sales cycle.</p>
+    <p>The core message of this report: <strong>nWorks should deepen the operational moat before widening the feature surface.</strong> The right additions are those that extend what already works — not features that flatten nWorks into the same category as the generalist tools it competes against.</p>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-tile"><div class="st-num">5</div><div class="st-lbl">Confirmed Competitive Moats</div></div>
+    <div class="stat-tile"><div class="st-num">9</div><div class="st-lbl">Confirmed Feature Gaps</div></div>
+    <div class="stat-tile"><div class="st-num">6</div><div class="st-lbl">Features to Enhance</div></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════ SECTION 1 ═══════ -->
+  <div class="sec-header">
+    <div class="sec-eye">Section 1 of 4</div>
+    <div class="sec-title">What nWorks Has That Competitors Don't</div>
+    <p class="sec-sub">These are nWorks' confirmed competitive moats — capabilities that are absent, weak, or structurally impossible to retrofit across the competitive landscape.</p>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-head">
+      <div class="moat-num">01</div>
+      <div>
+        <div class="moat-title">True Offline-First Architecture</div>
+        <div class="moat-tag">Infrastructure-level advantage — not a feature competitors can easily replicate</div>
+      </div>
+    </div>
+    <div class="moat-body">
+      <p class="moat-desc">nWorks is the only mainstream Australian workforce platform where the entire field workflow — check-ins, patrol scanning, incident logging, shift data, GPS events — operates in a completely zero-signal state and syncs automatically when connectivity is restored. This is not a caching layer. It is a fundamental architectural decision that competitors like Deputy, Connecteam, and When I Work made the opposite way on. Retrofitting this at scale is not a sprint — it's a rebuild.</p>
+      <div class="moat-hook">"Basement carparks, loading docks, mine sites, and rural properties aren't known for 5G. That's why nWorks was built from the ground up for zero connectivity."</div>
+      <table class="comp-tbl">
+        <tr><th>Competitor</th><th>Offline Reality</th></tr>
+        <tr><td>Deputy</td><td>Requires active internet to clock in/out. Offline claims are partial caching only.</td></tr>
+        <tr><td>Connecteam</td><td>Basic offline caching — not full workflow. Core functions require connectivity.</td></tr>
+        <tr><td>ClockShark</td><td>Offline time capture only. GPS tracking requires internet to transmit.</td></tr>
+        <tr><td>Workforce.com</td><td>Cloud-first architecture. No meaningful offline capability.</td></tr>
+        <tr><td>HumanForce</td><td>Enterprise cloud. Offline not a design priority.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-head">
+      <div class="moat-num">02</div>
+      <div>
+        <div class="moat-title">Australian Modern Award Depth — Security, Cleaning &amp; Labour Hire</div>
+        <div class="moat-tag">Vertical specificity that no generalist competitor can match without a full rebuild</div>
+      </div>
+    </div>
+    <div class="moat-body">
+      <p class="moat-desc">nWorks comes pre-loaded with the exact interpretive rules for the Security Industry Award, Cleaning Services Award, and Labour Hire Award — including overtime triggers, split shifts, weekend loadings, public holiday penalties, allowances, fatigue provisions, and site-specific loadings. Competitors either require manual configuration, serve too broadly, or are payroll-only tools without operational workflow. nWorks handles three Awards perfectly, in operational context — that combination exists nowhere else.</p>
+      <div class="moat-hook">"We don't do hospitality. We don't do retail. We only do Security, Cleaning, and Labour Hire. That's why our award engine actually works for your industry."</div>
+      <table class="comp-tbl">
+        <tr><th>Competitor</th><th>Award Capability Gap</th></tr>
+        <tr><td>Deputy</td><td>Generic Pay Rate Builder — user must manually configure industry-specific rules.</td></tr>
+        <tr><td>HumanForce</td><td>Handles 120+ Awards but targets enterprise (aged care, government). Security/cleaning is not the focus.</td></tr>
+        <tr><td>KeyPay</td><td>Class-leading payroll engine, but zero operational workflow — no rostering, patrol, or field operations.</td></tr>
+        <tr><td>Connecteam</td><td>Not Australia-first. Award interpretation is clunky and requires heavy setup.</td></tr>
+        <tr><td>When I Work</td><td>US-centric. Australian Modern Awards are entirely unsupported.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-head">
+      <div class="moat-num">03</div>
+      <div>
+        <div class="moat-title">Patrol Tracking Natively Tied to Payroll &amp; Workforce</div>
+        <div class="moat-tag">No competitor connects these three data points in a single model</div>
+      </div>
+    </div>
+    <div class="moat-body">
+      <p class="moat-desc">A missed patrol checkpoint in nWorks is directly linked to the guard's timesheet, shift record, and pay calculation — all in the same data model. Samsara offers hardware GPS. SafetyCulture offers standalone audits. TrackTik offers enterprise guard tours. None of them connect a missed checkpoint to a wage record or payroll calculation. Most security businesses currently run three separate systems for this — nWorks replaces all of them.</p>
+      <div class="moat-hook">"Deputy gives you a roster. Connecteam gives you a chatbot. nWorks gives you auditable patrol proof — and ties it directly to payroll."</div>
+      <table class="comp-tbl">
+        <tr><th>Competitor</th><th>Patrol/Payroll Gap</th></tr>
+        <tr><td>Deputy</td><td>No patrol tracking. Treats a security guard like a retail worker.</td></tr>
+        <tr><td>SafetyCulture</td><td>Audit-focused, no workforce or payroll connection.</td></tr>
+        <tr><td>Samsara</td><td>Fleet GPS hardware — not a workforce platform. No payroll integration.</td></tr>
+        <tr><td>TrackTik</td><td>Enterprise guard tour system — no Australian Award payroll engine.</td></tr>
+        <tr><td>Connecteam</td><td>Adding NFC checkpoints but generalist — no Award calculation linkage.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-head">
+      <div class="moat-num">04</div>
+      <div>
+        <div class="moat-title">Certification Expiry Blocking Rostering</div>
+        <div class="moat-tag">Active WHS liability blocker — enforced at the assignment layer, not just an alert</div>
+      </div>
+    </div>
+    <div class="moat-body">
+      <p class="moat-desc">nWorks actively prevents a manager from assigning a worker to a shift if their security licence, CPR certification, or site-specific requirement expires before the end of that shift. This is not a soft warning — it is a hard rostering block. HumanForce and Roubler may track certification dates, but neither enforces the rule at the assignment layer. In the security industry, rostering an unlicensed guard is a criminal liability, not just an HR oversight. nWorks is the only platform that treats it accordingly.</p>
+      <div class="moat-hook">"Guard licence expired tomorrow? They cannot be assigned to any shift that crosses midnight. nWorks blocks it before the roster is published."</div>
+    </div>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-head">
+      <div class="moat-num">05</div>
+      <div>
+        <div class="moat-title">Australian-Built, Locally Supported, SMB-Accessible</div>
+        <div class="moat-tag">A positioning advantage that global competitors cannot authentically claim</div>
+      </div>
+    </div>
+    <div class="moat-body">
+      <p class="moat-desc">Government-contracted security firms, enterprise cleaning providers, and labour-hire businesses operating under Commonwealth or State contracts increasingly require Australian-hosted data, local support availability, and a domestic company to hold their compliance records. Deputy lost significant local authenticity when it scaled globally. Connecteam is US-based. HumanForce targets enterprise at enterprise prices. nWorks is the only founder-run, Melbourne-built, SMB-accessible platform in this space — and this positioning is not currently being fully leveraged in either marketing or sales conversations.</p>
+      <div class="moat-hook">"Built in Melbourne. Hosted in Australia. Supported by people who've dealt with the Security Industry Award themselves."</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════ SECTION 2 ═══════ -->
+  <div class="sec-header">
+    <div class="sec-eye">Section 2 of 4</div>
+    <div class="sec-title">What Competitors Have That nWorks Currently Lacks</div>
+    <p class="sec-sub">Confirmed gaps — features present in one or more direct competitors that nWorks does not currently offer. Each card identifies which competitor owns the feature and a brief path to closing the gap.</p>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-top">
+      <div class="gap-title">Client-Facing Service Portal</div>
+      <div class="gap-owner">HumanForce · TrackTik · GuardsPro</div>
+    </div>
+    <div class="gap-desc">These platforms offer read-only portals where clients can verify patrol completion, view live attendance, and download reports directly — without calling the ops manager. Security and cleaning companies are actively losing contract renewals to competitors who can provide this level of transparency. It is increasingly expected, not a differentiator.</div>
+    <div class="gap-sol">→ Build a read-only, URL-shareable client dashboard. Existing patrol, attendance, and audit data already exists — this is a new presentation layer only.</div>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-top">
+      <div class="gap-title">Open Shift Board / Shift Marketplace</div>
+      <div class="gap-owner">Connecteam · HumanForce · Workforce.com</div>
+    </div>
+    <div class="gap-desc">Workers in these platforms can self-nominate for unfilled shifts. For labour-hire casual pools of 50 to 500 workers, this is close to table stakes. Currently nWorks requires a manager to manually locate and assign every replacement — a time-consuming process that is also the most common source of shift coverage failures.</div>
+    <div class="gap-sol">→ Expose unfilled shifts to qualified workers filtered by certification and Award type. Manager approves with one tap.</div>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-top">
+      <div class="gap-title">Open API / Third-Party Integrations</div>
+      <div class="gap-owner">Deputy · Connecteam · Employment Hero</div>
+    </div>
+    <div class="gap-desc">Deputy supports over 70 integrations. Connecteam and Employment Hero both offer public APIs and Zapier connectors. Without one, nWorks cannot connect to simPRO, ServiceM8, Salesforce, Slack, or Power BI. Mid-market buyers — the next growth tier for nWorks — will not adopt a platform with no integration pathway beyond Xero and MYOB.</div>
+    <div class="gap-sol">→ Publish a documented REST API with OAuth2 and a first-party Zapier connector. Priority: Slack, Microsoft Teams, Google Workspace, Power BI.</div>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-top">
+      <div class="gap-title">GPS Breadcrumb / Continuous Location Tracking</div>
+      <div class="gap-owner">ClockShark · Connecteam · Samsara</div>
+    </div>
+    <div class="gap-desc">These platforms offer continuous location tracking at configurable intervals while workers are clocked in. nWorks currently captures GPS only at check-in and check-out. If a guard goes missing mid-patrol, there is no location history to refer to — a genuine lone worker safety gap that is hard to defend in a serious incident investigation.</div>
+    <div class="gap-sol">→ Optional breadcrumb tracking with worker consent and configurable intervals. Position as a lone worker safety feature, not surveillance.</div>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-top">
+      <div class="gap-title">Hardware Kiosk / Tablet Clock-In Mode</div>
+      <div class="gap-owner">Deputy · Samsara · Workforce.com</div>
+    </div>
+    <div class="gap-desc">These platforms support kiosk modes on shared tablets and NFC badge tap-in at site entrances. If a worker's phone is dead, confiscated, or banned — common scenarios on high-security clearance sites — nWorks currently has no fallback clock-in method. This results in missed compliance records, which creates both operational and legal exposure.</div>
+    <div class="gap-sol">→ Site tablet locked to nWorks as a PIN or QR code punch clock. No proprietary hardware required — any cheap Android tablet works.</div>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-top">
+      <div class="gap-title">STP Phase 2 Direct ATO Reporting</div>
+      <div class="gap-owner">KeyPay · HumanForce</div>
+    </div>
+    <div class="gap-desc">KeyPay and HumanForce submit payroll data directly to the ATO via STP2 without requiring a third-party accounting platform. nWorks currently requires the client's Xero or MYOB instance to handle final ATO transmission — creating an extra manual step and a margin for export errors that sits entirely outside nWorks' control.</div>
+    <div class="gap-sol">→ Partner with KeyPay to embed an STP2 engine. Eliminates the two-system overhead without building a payroll engine from scratch.</div>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-top">
+      <div class="gap-title">Advanced Analytics &amp; Labour Forecasting</div>
+      <div class="gap-owner">Workforce.com · HumanForce · Deputy</div>
+    </div>
+    <div class="gap-desc">These platforms offer predictive staffing models, overtime risk alerts, absenteeism trend analysis, and contract margin visibility across rolling time periods. nWorks is operationally strong but analytically shallow — there is no trend view beyond a daily snapshot, which limits an ops manager's ability to spot patterns and make proactive decisions.</div>
+    <div class="gap-sol">→ Phase 1: Absentee trend tracking and overtime pattern alerts. Phase 2: Site profitability and contract labour cost forecasting.</div>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-top">
+      <div class="gap-title">Fatigue Management Rostering Guardrails</div>
+      <div class="gap-owner">HumanForce · Workforce.com</div>
+    </div>
+    <div class="gap-desc">HumanForce flags and blocks shifts that would create consecutive hour violations, minimum rest period breaches, or maximum weekly hour exceedances — before the roster is published. The Security Industry Award carries strict fatigue provisions. nWorks calculates pay correctly after the fact but does not currently prevent a non-compliant roster from being created in the first place.</div>
+    <div class="gap-sol">→ Automated fatigue guardrails layered on the existing roster engine. Block or warn before roster publication, not after timesheets are submitted.</div>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-top">
+      <div class="gap-title">Speech-to-Text Incident Reporting</div>
+      <div class="gap-owner">Not available anywhere — Blue Ocean</div>
+    </div>
+    <div class="gap-desc">No competitor currently offers native voice-to-text incident reporting. Guards completing reports at 3am on a phone screen are slow, error-prone, and frequently skip required fields. A voice-driven incident form could reduce report completion time from around ten minutes to under two — while actually improving the quality and completeness of the record submitted.</div>
+    <div class="gap-sol">→ Voice-to-text API in the mobile incident form. No competitor has it. This is the clearest first-mover opportunity in the entire analysis.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════ SECTION 3 ═══════ -->
+  <div class="sec-header">
+    <div class="sec-eye">Section 3 of 4</div>
+    <div class="sec-title">Features That Should Be Enhanced</div>
+    <p class="sec-sub">Existing nWorks capabilities that can be deepened to create a stronger competitive moat — minimal new infrastructure required, maximum competitive impact.</p>
+  </div>
+
+  <div class="enhance-card">
+    <div class="enh-head">
+      <span class="enh-from">GPS Patrol Tracking</span>
+      <span class="enh-arrow">→</span>
+      <span class="enh-to">Active Enforcement + Client Reporting Layer</span>
+    </div>
+    <div class="enh-body">
+      <div class="enh-col">
+        <div class="enh-label">Current State</div>
+        <div class="enh-text">Checkpoints are scanned and logged. GPS location captured at check-in and check-out. Passive record keeping.</div>
+      </div>
+      <div class="enh-col">
+        <div class="enh-label">Enhancement</div>
+        <div class="enh-text-g">Missed checkpoint triggers a tiered escalation: SMS to the guard → alert to the site supervisor → "Missed Patrol" incident automatically logged. NFC, QR, and geofence checkpoint support. Client patrol reports auto-generated and emailed on a set schedule. Moves from passive record to active enforcement.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enhance-card">
+    <div class="enh-head">
+      <span class="enh-from">Award-Compliant Payroll</span>
+      <span class="enh-arrow">→</span>
+      <span class="enh-to">Compliance Intelligence + Shift Cost Transparency</span>
+    </div>
+    <div class="enh-body">
+      <div class="enh-col">
+        <div class="enh-label">Current State</div>
+        <div class="enh-text">Auto-calculates Award penalties and exports to Xero or MYOB. The output is correct but opaque — managers often don't understand why a shift costs what it does.</div>
+      </div>
+      <div class="enh-col">
+        <div class="enh-label">Enhancement</div>
+        <div class="enh-text-g">Visually break down each shift: "4hrs base + 2hrs Saturday loading + 1hr overtime + meal allowance = $X." Predictive underpayment warnings before payroll runs. Payroll exceptions dashboard showing mismatches before the export goes out. Builds trust in the automation.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enhance-card">
+    <div class="enh-head">
+      <span class="enh-from">Offline Sync</span>
+      <span class="enh-arrow">→</span>
+      <span class="enh-to">Conflict Resolution UI + Supervisor Override</span>
+    </div>
+    <div class="enh-body">
+      <div class="enh-col">
+        <div class="enh-label">Current State</div>
+        <div class="enh-text">Offline data syncs when connectivity is restored. Silent overwrite occurs when conflicts exist. No visual queue of pending offline actions.</div>
+      </div>
+      <div class="enh-col">
+        <div class="enh-label">Enhancement</div>
+        <div class="enh-text-g">A dedicated sync conflicts dashboard for supervisors — compare offline vs. online versions side by side and resolve with one tap. A visible pending queue so workers know exactly what has and hasn't uploaded. Replaces silent failure with clear, actionable visibility.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enhance-card">
+    <div class="enh-head">
+      <span class="enh-from">Team Chat Groups</span>
+      <span class="enh-arrow">→</span>
+      <span class="enh-to">Shift-Contextual Communication + Audit Archive</span>
+    </div>
+    <div class="enh-body">
+      <div class="enh-col">
+        <div class="enh-label">Current State</div>
+        <div class="enh-text">Built-in team chat for communication between workers and managers. Not tied to specific shifts, sites, or incidents.</div>
+      </div>
+      <div class="enh-col">
+        <div class="enh-label">Enhancement</div>
+        <div class="enh-text-g">Chat threads bound to a specific shift and site. When the shift ends, the thread automatically archives into the shift record — creating a communication audit trail for Fair Work disputes or client queries. Broadcast-only supervisor channels for critical site alerts. Makes WhatsApp unnecessary.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enhance-card">
+    <div class="enh-head">
+      <span class="enh-from">Compliance Document Tracking</span>
+      <span class="enh-arrow">→</span>
+      <span class="enh-to">Proactive Risk Scoring + OCR Validation</span>
+    </div>
+    <div class="enh-body">
+      <div class="enh-col">
+        <div class="enh-label">Current State</div>
+        <div class="enh-text">Document expiry dates are tracked and alerts are sent. Upload and verification is a manual process handled by the manager.</div>
+      </div>
+      <div class="enh-col">
+        <div class="enh-label">Enhancement</div>
+        <div class="enh-text-g">A per-worker compliance risk score that aggregates days until expiry, number of documents flagging, rostering impact if the worker becomes unavailable, and replacement availability. OCR parsing of uploaded licences to auto-extract expiry dates — removing manual data entry from document management entirely.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enhance-card">
+    <div class="enh-head">
+      <span class="enh-from">Multi-Site Dashboard</span>
+      <span class="enh-arrow">→</span>
+      <span class="enh-to">Operational Command Centre</span>
+    </div>
+    <div class="enh-body">
+      <div class="enh-col">
+        <div class="enh-label">Current State</div>
+        <div class="enh-text">Multi-site management dashboard with site-level views of staffing and compliance status.</div>
+      </div>
+      <div class="enh-col">
+        <div class="enh-label">Enhancement</div>
+        <div class="enh-text-g">Live map view with active guard locations overlaid on site pins. Incident heatmaps by site. Real-time compliance breach indicators. Labour shortage alerts when a site drops below minimum coverage. Site profitability view. Transforms the dashboard from a reporting tool into something ops managers actively work from.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════ FEATURE MATRIX ═══════ -->
+  <div class="sec-header">
+    <div class="sec-eye">Feature Matrix</div>
+    <div class="sec-title">nWorks vs. 8 Competitors</div>
+    <p class="sec-sub">Cross-referenced feature matrix drawn from live product documentation and direct competitor research.</p>
+  </div>
+
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <tr>
+        <th>Feature / Capability</th>
+        <th>nWorks</th>
+        <th>Deputy</th>
+        <th>Connecteam</th>
+        <th>HumanForce</th>
+        <th>KeyPay</th>
+        <th>Roubler</th>
+        <th>ClockShark</th>
+        <th>SafetyCulture</th>
+      </tr>
+      <tr class="sec-row"><td colspan="9">CORE OPERATIONAL FEATURES</td></tr>
+      <tr>
+        <td>True offline-first mobile app</td>
+        <td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="partial">~</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>Native patrol tracking</td>
+        <td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="partial">~</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>Security / Cleaning / Labour Hire focus</td>
+        <td><span class="yes">✓</span></td><td><span class="partial">~</span></td><td><span class="no">✗</span></td>
+        <td><span class="partial">~</span></td><td><span class="no">✗</span></td><td><span class="partial">~</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>Australian Modern Award depth</td>
+        <td><span class="yes">✓</span></td><td><span class="partial">~</span></td><td><span class="no">✗</span></td>
+        <td><span class="partial">~</span></td><td><span class="yes">✓</span></td><td><span class="partial">~</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>Certification expiry blocks rostering</td>
+        <td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="partial">~</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr class="sec-row"><td colspan="9">FEATURES COMPETITORS HAVE / nWORKS LACKS</td></tr>
+      <tr>
+        <td>Client-facing service portal</td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>Open shift board / marketplace</td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td>
+        <td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>Open API / Zapier</td>
+        <td><span class="no">✗</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td>
+        <td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="partial">~</span></td>
+        <td><span class="no">✗</span></td><td><span class="yes">✓</span></td>
+      </tr>
+      <tr>
+        <td>GPS breadcrumb tracking</td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="yes">✓</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>STP2 direct ATO reporting</td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>Speech-to-text incident reporting</td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>Fatigue rostering guardrails</td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+      <tr>
+        <td>Advanced analytics / forecasting</td>
+        <td><span class="no">✗</span></td><td><span class="partial">~</span></td><td><span class="no">✗</span></td>
+        <td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+        <td><span class="no">✗</span></td><td><span class="no">✗</span></td>
+      </tr>
+    </table>
+    <p style="font-size:10px;color:var(--muted);margin-top:8px;">✓ Present &nbsp;·&nbsp; ✗ Absent &nbsp;·&nbsp; ~ Partial / Limited &nbsp;·&nbsp; Sources: live product documentation and direct competitive research</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════ STRATEGIC RECOMMENDATIONS ═══════ -->
+  <div class="sec-header">
+    <div class="sec-eye">Section 4 of 4 — Strategic Direction</div>
+    <div class="sec-title">Six Priority Recommendations</div>
+    <p class="sec-sub">The six actions that would create the highest competitive impact in the shortest timeframe, based on the findings across this report.</p>
+  </div>
+
+  <div class="rec-grid">
+    <div class="rec-card hi">
+      <div class="rec-num">01</div>
+      <div class="rec-title">Build the Client Portal First</div>
+      <div class="rec-body">The single highest-impact addition in this entire report. It is a presentation layer on data that already exists — no new data model required. It directly transforms nWorks from a back-office tool into a client-retention and contract-winning tool.</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">02</div>
+      <div class="rec-title">Deepen the Operational Moat</div>
+      <div class="rec-body">Do not pivot toward generic HR software. The offline architecture, Award depth, and patrol-payroll integration are genuinely difficult to replicate. Every product decision should ask: does this deepen the operational advantage, or does it flatten nWorks into the same category as Deputy?</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">03</div>
+      <div class="rec-title">Add Fatigue Guardrails + Payroll Transparency</div>
+      <div class="rec-body">Both have very low build effort relative to their compliance value. Fatigue guardrails layer on the existing roster engine. Payroll transparency surfaces data the Award engine already calculates. Together they move nWorks from "software that records" to "software that prevents failures."</div>
+    </div>
+    <div class="rec-card hi">
+      <div class="rec-num">04</div>
+      <div class="rec-title">Speech-to-Text: Move First</div>
+      <div class="rec-body">No competitor has voice-to-text incident reporting. The integration is straightforward. First-mover advantage in this specific feature is available right now — and that window will not stay open indefinitely once other platforms start catching up.</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">05</div>
+      <div class="rec-title">Own the Australian Compliance Narrative</div>
+      <div class="rec-body">No competitor fully owns "Australian-built, compliance-first, field-operations-native" positioning. This is a claim that Deputy, Connecteam, and Workforce.com cannot authentically make without a fundamental brand repositioning. Lead with it everywhere.</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">06</div>
+      <div class="rec-title">Publish an API Before Year-End</div>
+      <div class="rec-body">The absence of a public API is a ceiling on the addressable market. Mid-market businesses use simPRO, ServiceM8, Salesforce, and Power BI. Without an API, nWorks simply cannot be part of their technology stack — regardless of how good the product is.</div>
+    </div>
+  </div>
+
+  <!-- CLOSING BAND -->
+  <div class="closing-band">
+    <div class="cb-eye">Long-Term Strategic Position</div>
+    <div class="cb-title">The Objective is Market Dominance, Not Feature Parity</div>
+    <div class="cb-body">nWorks does not need to match Deputy feature-for-feature. It needs to be the undisputed first choice for every operations manager running a security, cleaning, or labour-hire business in Australia. The gaps identified in this report are not about catching up — they are about removing the last objections a qualified prospect might have before signing. The moat already exists. The job now is to make it deeper, more visible, and structurally impossible for global generalists to replicate before nWorks captures the market it was built for.</div>
+    <div class="cb-contact">nWorks &nbsp;·&nbsp; hello@nworks.online &nbsp;·&nbsp; 1300 702 830 &nbsp;·&nbsp; nworks.online &nbsp;·&nbsp; On5 Solutions — Melbourne</div>
+  </div>
+
+  <div class="doc-footer">
+    <div class="footer-logo">nWorks — On5 Solutions</div>
+    <div class="footer-sub">Consolidated Competitive Gap Analysis · May 2026</div>
+    <div class="footer-sub" style="margin-top:4px;">Confidential · hello@nworks.online</div>
+  </div>
+
+</div>
+</body>
+</html>

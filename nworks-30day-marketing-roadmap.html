@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nWorks — 30-Day Marketing Execution Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* === RESET & BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #fbf9f8;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+/* === DESIGN TOKENS === */
+:root {
+  --primary: #466800;
+  --primary-dark: #2d4400;
+  --primary-xdark: #0f1a00;
+  --primary-light: #c2fa69;
+  --primary-bg: #f0f9e0;
+  --secondary: #1357c9;
+  --secondary-light: #dbeafe;
+  --bg: #fbf9f8;
+  --surface: #f0eded;
+  --dark: #0f1a00;
+  --white: #ffffff;
+  --w1: #1357c9;  --w1-light: #dbeafe;
+  --w2: #466800;  --w2-light: #d9f99d;
+  --w3: #0f766e;  --w3-light: #ccfbf1;
+  --w4: #b45309;  --w4-light: #fef3c7;
+  --heading: 'Plus Jakarta Sans', sans-serif;
+  --label: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+
+/* === COVER PAGE === */
+.cover {
+  background: var(--primary-xdark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+}
+.cover-blob-1 {
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, #c2fa69 0%, transparent 65%);
+  top: -250px; right: -150px;
+  opacity: 0.18; border-radius: 50%;
+  pointer-events: none;
+}
+.cover-blob-2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #1357c9 0%, transparent 65%);
+  bottom: 80px; left: -100px;
+  opacity: 0.25; border-radius: 50%;
+  pointer-events: none;
+}
+.cover-blob-3 {
+  position: absolute;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, #c2fa69 0%, transparent 65%);
+  bottom: 200px; right: 200px;
+  opacity: 0.12; border-radius: 50%;
+  pointer-events: none;
+}
+.cover-logo {
+  position: absolute; top: 52px; left: 80px;
+  font-family: var(--heading);
+  font-size: 20px; font-weight: 800; color: #fff;
+  display: flex; align-items: center; gap: 10px;
+  z-index: 2;
+}
+.cover-logo-mark {
+  width: 32px; height: 32px;
+  background: var(--primary-light);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: var(--primary-dark);
+}
+.cover-doc-number {
+  position: absolute; top: 52px; right: 80px;
+  font-family: var(--label);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  z-index: 2;
+}
+.cover-tag {
+  font-family: var(--label);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--primary-light);
+  margin-bottom: 28px;
+  z-index: 2; position: relative;
+  display: flex; align-items: center; gap: 12px;
+}
+.cover-tag::before {
+  content: '';
+  display: inline-block;
+  width: 32px; height: 2px;
+  background: var(--primary-light);
+  border-radius: 2px;
+}
+.cover h1 {
+  font-family: var(--heading);
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 800; color: #fff;
+  line-height: 1.05; margin-bottom: 28px;
+  max-width: 680px; z-index: 2; position: relative;
+}
+.cover h1 em { color: var(--primary-light); font-style: normal; }
+.cover-sub {
+  font-size: 18px; color: rgba(255,255,255,0.6);
+  max-width: 480px; margin-bottom: 64px;
+  line-height: 1.6; z-index: 2; position: relative;
+}
+.cover-divider {
+  width: 100%; height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 36px;
+  z-index: 2; position: relative;
+}
+.cover-meta {
+  display: flex; gap: 56px;
+  z-index: 2; position: relative;
+}
+.cover-meta-item { display: flex; flex-direction: column; gap: 6px; }
+.cover-meta-label {
+  font-family: var(--label);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+.cover-meta-value {
+  font-family: var(--heading);
+  font-size: 15px; font-weight: 600; color: #fff;
+}
+.cover-phase-strip {
+  position: absolute; bottom: 56px; right: 80px;
+  display: flex; gap: 8px;
+  z-index: 2;
+}
+.cover-phase-pill {
+  padding: 7px 14px; border-radius: 100px;
+  font-family: var(--label);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.6);
+}
+
+/* === LAYOUT === */
+.page { max-width: 1100px; margin: 0 auto; padding: 64px 48px; }
+
+/* === SECTION HEADERS === */
+.section-tag {
+  font-family: var(--label);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--primary); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 2px;
+  background: var(--primary-light); border-radius: 2px;
+}
+.section-title {
+  font-family: var(--heading);
+  font-size: 38px; font-weight: 800;
+  color: var(--dark); line-height: 1.1; margin-bottom: 14px;
+}
+.section-sub {
+  font-size: 16px; color: #666;
+  max-width: 560px; line-height: 1.65; margin-bottom: 36px;
+}
+
+/* === EXECUTIVE SUMMARY === */
+.exec-card {
+  background: var(--white);
+  border-radius: 20px; padding: 44px;
+  border: 1px solid #e8e8e8;
+  margin-bottom: 16px;
+}
+.exec-card p {
+  font-size: 16px; color: #444;
+  line-height: 1.75; margin-bottom: 20px;
+}
+.exec-card p:last-child { margin-bottom: 0; }
+.exec-card strong { color: var(--primary-dark); }
+.exec-bullets {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 10px; margin-top: 28px;
+}
+.exec-bullet {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 13px 16px;
+  background: var(--bg); border-radius: 10px;
+  font-size: 14px; color: #333; line-height: 1.4;
+}
+.exec-check {
+  width: 20px; height: 20px; min-width: 20px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; color: var(--primary-dark);
+  margin-top: 1px;
+}
+
+/* === PHASE OVERVIEW INFOGRAPHIC === */
+.phases-row {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  border-radius: 20px; overflow: hidden;
+  margin: 40px 0;
+}
+.phase-block { padding: 32px 24px; position: relative; }
+.phase-block.p1 { background: var(--w1); }
+.phase-block.p2 { background: var(--w2); }
+.phase-block.p3 { background: var(--w3); }
+.phase-block.p4 { background: var(--w4); }
+.phase-big-num {
+  font-family: var(--heading);
+  font-size: 64px; font-weight: 800;
+  color: rgba(255,255,255,0.12); line-height: 1;
+  margin-bottom: 4px;
+}
+.phase-week-label {
+  font-family: var(--label);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); margin-bottom: 10px;
+}
+.phase-name {
+  font-family: var(--heading);
+  font-size: 16px; font-weight: 700; color: #fff;
+  line-height: 1.3; margin-bottom: 8px;
+}
+.phase-goal { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+/* === STATS ROW === */
+.stats-row {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 16px; margin: 40px 0;
+}
+.stat-box {
+  background: var(--white);
+  border-radius: 16px; padding: 28px 20px;
+  border: 1px solid #e8e8e8; text-align: center;
+}
+.stat-num {
+  font-family: var(--heading);
+  font-size: 44px; font-weight: 800;
+  color: var(--primary); line-height: 1; margin-bottom: 6px;
+}
+.stat-lbl {
+  font-family: var(--label);
+  font-size: 12px; font-weight: 500; color: #888;
+}
+
+/* === CONTENT MIX === */
+.mix-row {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 20px; margin: 32px 0 48px;
+}
+.mix-box {
+  background: var(--white);
+  border-radius: 16px; padding: 28px;
+  border: 1px solid #e8e8e8;
+}
+.mix-box-title {
+  font-family: var(--heading);
+  font-size: 15px; font-weight: 700;
+  color: #1a1a1a; margin-bottom: 22px;
+}
+.bar-list { display: flex; flex-direction: column; gap: 14px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-meta { display: flex; justify-content: space-between; font-size: 13px; color: #555; }
+.bar-track { background: #f0f0f0; border-radius: 100px; height: 7px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 100px; }
+.fill-li  { background: #0077B5; }
+.fill-fb  { background: #1877F2; }
+.fill-bo  { background: linear-gradient(90deg, #0077B5, #1877F2); }
+.fill-p1  { background: var(--primary); }
+.fill-p2  { background: #7c3aed; }
+.fill-p3  { background: #0f766e; }
+.fill-p4  { background: var(--w4); }
+.fill-p5  { background: var(--secondary); }
+.pl-row   { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px; }
+.pl-item  { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #666; }
+.pl-dot   { width: 9px; height: 9px; border-radius: 50%; }
+
+/* === EXECUTION FRAMEWORK === */
+.framework-box {
+  background: var(--primary-light);
+  border-radius: 16px; padding: 28px 32px;
+  margin: 32px 0;
+  display: flex; align-items: flex-start; gap: 20px;
+}
+.fw-icon { font-size: 28px; line-height: 1; min-width: 36px; }
+.fw-title {
+  font-family: var(--heading);
+  font-size: 15px; font-weight: 700;
+  color: var(--primary-dark); margin-bottom: 8px;
+}
+.fw-text { font-size: 14px; color: #2d4400; line-height: 1.65; }
+
+/* === DIVIDER === */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--primary-light) 0%, transparent 100%);
+  margin: 48px 0; border: none;
+}
+
+/* === WEEK HEADER === */
+.week-banner {
+  border-radius: 20px; padding: 36px 44px;
+  margin: 16px 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.wb-w1 { background: var(--w1); }
+.wb-w2 { background: var(--w2); }
+.wb-w3 { background: var(--w3); }
+.wb-w4 { background: var(--w4); }
+.wb-phase-lbl {
+  font-family: var(--label);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.55); margin-bottom: 8px;
+}
+.wb-title {
+  font-family: var(--heading);
+  font-size: 26px; font-weight: 800; color: #fff;
+  margin-bottom: 6px;
+}
+.wb-goal { font-size: 14px; color: rgba(255,255,255,0.7); max-width: 520px; }
+.wb-badge {
+  font-family: var(--label);
+  font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.15);
+  padding: 10px 20px; border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.2);
+  white-space: nowrap; flex-shrink: 0; margin-left: 24px;
+}
+
+/* === DAYS GRID === */
+.days-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 14px; margin-bottom: 12px;
+}
+.day-card {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid #e8e8e8;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.day-card.bc-w1 { border-left: 4px solid var(--w1); }
+.day-card.bc-w2 { border-left: 4px solid var(--w2); }
+.day-card.bc-w3 { border-left: 4px solid var(--w3); }
+.day-card.bc-w4 { border-left: 4px solid var(--w4); }
+.dc-top { padding: 20px 20px 16px; flex: 1; }
+.dc-meta {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 12px;
+}
+.dc-daynum {
+  font-family: var(--heading);
+  font-size: 12px; font-weight: 800;
+  color: #bbb; letter-spacing: 1px;
+}
+.platform-pill {
+  font-family: var(--label);
+  font-size: 9px; font-weight: 700;
+  padding: 3px 9px; border-radius: 100px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.pp-li  { background: #dbeafe; color: #1d4ed8; }
+.pp-fb  { background: #eff6ff; color: #1e40af; }
+.pp-bo  { background: #f0fdf4; color: #166534; }
+.dc-theme {
+  font-family: var(--heading);
+  font-size: 16px; font-weight: 700; color: #1a1a1a;
+  margin-bottom: 6px; line-height: 1.3;
+}
+.dc-format {
+  display: inline-flex;
+  font-family: var(--label);
+  font-size: 10px; font-weight: 500; color: #888;
+  background: #f5f5f5; padding: 3px 10px;
+  border-radius: 100px; margin-bottom: 12px;
+}
+.dc-obj {
+  font-size: 12px; color: #666;
+  line-height: 1.55; margin-bottom: 12px;
+}
+.dc-hook {
+  font-size: 12px; color: var(--primary-dark);
+  font-style: italic; line-height: 1.55;
+  background: var(--primary-bg); padding: 10px 12px;
+  border-radius: 8px; border-left: 3px solid var(--primary-light);
+  margin-bottom: 10px;
+}
+.dc-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.dc-tag {
+  font-family: var(--label);
+  font-size: 10px; color: var(--secondary);
+  background: var(--secondary-light);
+  padding: 2px 8px; border-radius: 100px;
+}
+.dc-footer {
+  padding: 10px 20px;
+  background: #fafafa; border-top: 1px solid #f0f0f0;
+  display: flex; align-items: center; gap: 8px;
+}
+.dc-footer-lbl {
+  font-family: var(--label);
+  font-size: 9px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px; color: #bbb;
+}
+.dc-time-badge {
+  font-family: var(--label);
+  font-size: 10px; font-weight: 500; color: #666;
+  background: #efefef; padding: 2px 8px; border-radius: 100px;
+}
+
+/* === AFTER 30 DAYS === */
+.after-hero {
+  background: linear-gradient(135deg, #0f1a00 0%, #1a3400 45%, #0a2255 100%);
+  border-radius: 24px; padding: 60px 52px;
+  margin: 48px 0 32px; position: relative; overflow: hidden;
+}
+.after-hero::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #c2fa69 0%, transparent 60%);
+  top: -200px; right: -100px; opacity: 0.12; border-radius: 50%;
+  pointer-events: none;
+}
+.after-hero::after {
+  content: '';
+  position: absolute;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, #1357c9 0%, transparent 60%);
+  bottom: -80px; left: 100px; opacity: 0.2; border-radius: 50%;
+  pointer-events: none;
+}
+.ah-tag {
+  font-family: var(--label);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--primary-light); margin-bottom: 20px;
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 10px;
+}
+.ah-tag::before {
+  content: ''; display: inline-block;
+  width: 24px; height: 2px;
+  background: var(--primary-light); border-radius: 2px;
+}
+.ah-title {
+  font-family: var(--heading);
+  font-size: 46px; font-weight: 800; color: #fff;
+  line-height: 1.1; margin-bottom: 16px;
+  position: relative; z-index: 1;
+}
+.ah-sub {
+  font-size: 16px; color: rgba(255,255,255,0.6);
+  max-width: 500px; line-height: 1.6;
+  position: relative; z-index: 1;
+}
+.growth-phases {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 18px; margin: 28px 0;
+}
+.gp-card {
+  background: var(--white);
+  border-radius: 16px; padding: 28px;
+  border: 1px solid #e8e8e8;
+}
+.gp-num {
+  font-family: var(--label);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--primary); margin-bottom: 12px;
+}
+.gp-title {
+  font-family: var(--heading);
+  font-size: 17px; font-weight: 700; color: #1a1a1a;
+  margin-bottom: 8px; line-height: 1.3;
+}
+.gp-desc { font-size: 13px; color: #777; margin-bottom: 16px; line-height: 1.6; }
+.gp-items { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.gp-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: #444; line-height: 1.45;
+}
+.gp-arrow { color: var(--primary); font-weight: 700; min-width: 14px; margin-top: 1px; }
+
+/* === BENEFITS GRID === */
+.benefits-grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 14px; margin: 24px 0;
+}
+.benefit-card {
+  background: var(--white);
+  border-radius: 12px; padding: 18px 22px;
+  border: 1px solid #e8e8e8;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.benefit-icon {
+  width: 36px; height: 36px; min-width: 36px;
+  background: var(--primary-bg); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.benefit-text { font-size: 14px; color: #333; line-height: 1.5; font-weight: 500; }
+
+/* === OUTCOME === */
+.outcome-band {
+  background: var(--primary);
+  border-radius: 20px; padding: 52px;
+  margin: 32px 0; text-align: center;
+}
+.ob-label {
+  font-family: var(--label);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--primary-light); margin-bottom: 20px;
+}
+.ob-text {
+  font-family: var(--heading);
+  font-size: 22px; font-weight: 700; color: #fff;
+  line-height: 1.55; max-width: 680px; margin: 0 auto 24px;
+}
+.ob-contact {
+  font-family: var(--label);
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.5);
+}
+
+/* === FOOTER === */
+.doc-footer {
+  text-align: center; padding: 40px;
+  border-top: 1px solid #e8e8e8; margin-top: 48px;
+}
+.footer-logo {
+  font-family: var(--heading);
+  font-size: 18px; font-weight: 800;
+  color: var(--primary); margin-bottom: 8px;
+}
+.footer-sub { font-size: 13px; color: #aaa; }
+
+/* === PRINT === */
+@media print {
+  body { background: #fff; }
+  .cover { min-height: 297mm; page-break-after: always; }
+  .week-banner { break-before: auto; }
+  .day-card { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ COVER PAGE ═══════════════════ -->
+<div class="cover">
+  <div class="cover-blob-1"></div>
+  <div class="cover-blob-2"></div>
+  <div class="cover-blob-3"></div>
+
+  <div class="cover-logo">
+    <div class="cover-logo-mark">nW</div>
+    nWorks
+  </div>
+  <div class="cover-doc-number">CONFIDENTIAL · MAY 2026</div>
+
+  <div class="cover-tag">On5 Solutions · Strategic Marketing</div>
+
+  <h1>30-Day <em>Marketing</em><br>Execution<br>Roadmap</h1>
+
+  <p class="cover-sub">Detailed marketing strategy, daily execution plan &amp; post-campaign growth forecast for Australia's compliance-first workforce management platform.</p>
+
+  <div class="cover-divider"></div>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Prepared by</span>
+      <span class="cover-meta-value">On5 Solutions</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Document Date</span>
+      <span class="cover-meta-value">May 2026</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Platforms</span>
+      <span class="cover-meta-value">LinkedIn &amp; Facebook</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Total Posts</span>
+      <span class="cover-meta-value">30 Days of Content</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Target Market</span>
+      <span class="cover-meta-value">AU Security / Cleaning / Labour Hire</span>
+    </div>
+  </div>
+
+  <div class="cover-phase-strip">
+    <div class="cover-phase-pill">Week 1 · Awareness</div>
+    <div class="cover-phase-pill">Week 2 · Education</div>
+    <div class="cover-phase-pill">Week 3 · Trust</div>
+    <div class="cover-phase-pill">Week 4 · Conversion</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
+<div class="page">
+
+  <!-- ── EXECUTIVE SUMMARY ── -->
+  <div style="margin-bottom: 48px;">
+    <div class="section-tag">Overview</div>
+    <div class="section-title">Executive Summary</div>
+  </div>
+
+  <div class="exec-card">
+    <p>This document is a complete <strong>30-day marketing execution plan</strong> for nWorks — a workforce management platform built specifically for Australian security, cleaning, and labour-hire businesses. The strategy positions nWorks as the <strong>compliance-first alternative</strong> to generic global workforce tools by leading with Award-compliant payroll automation, offline-first functionality, GPS patrol tracking, and an authentic Australian-built brand story.</p>
+    <p>Every day in this roadmap is mapped to a specific platform, content format, campaign objective, and a <strong>ready-to-use opening hook</strong>. The generic execution notes from the original brief have been replaced with day-specific content angles designed to emotionally connect with operations managers, business owners, and compliance decision-makers across the three target industries.</p>
+    <p>The roadmap follows a deliberate four-phase narrative arc — building from problem awareness, through education and trust, to direct conversion — ensuring that by Day 30, the audience is warmed, informed, and ready to act.</p>
+    <div class="exec-bullets">
+      <div class="exec-bullet"><div class="exec-check">✓</div>Daily content plans with specific, ready-to-use post hooks</div>
+      <div class="exec-bullet"><div class="exec-check">✓</div>Platform-specific strategies across LinkedIn &amp; Facebook</div>
+      <div class="exec-bullet"><div class="exec-check">✓</div>Audience targeting by industry vertical and role</div>
+      <div class="exec-bullet"><div class="exec-check">✓</div>Optimal posting times per platform and day</div>
+      <div class="exec-bullet"><div class="exec-check">✓</div>Hashtag strategy for reach and discoverability</div>
+      <div class="exec-bullet"><div class="exec-check">✓</div>Paid boost guidance for high-performing posts</div>
+      <div class="exec-bullet"><div class="exec-check">✓</div>3-phase post-campaign growth &amp; optimisation strategy</div>
+      <div class="exec-bullet"><div class="exec-check">✓</div>Long-term positioning framework for Australian market dominance</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── CAMPAIGN STRUCTURE ── -->
+  <div style="margin-bottom: 8px;">
+    <div class="section-tag">Campaign Architecture</div>
+    <div class="section-title">4-Phase Campaign Structure</div>
+    <p class="section-sub">Each phase builds directly on the last — moving the audience from strangers who recognise a problem, to qualified prospects ready to book a demo.</p>
+  </div>
+
+  <div class="phases-row">
+    <div class="phase-block p1">
+      <div class="phase-big-num">1</div>
+      <div class="phase-week-label">Week 1 · Days 1–7</div>
+      <div class="phase-name">Awareness &amp; Pain Point Positioning</div>
+      <div class="phase-goal">Build audience recognition and emotionally connect with the daily operational frustrations of security, cleaning, and labour-hire businesses.</div>
+    </div>
+    <div class="phase-block p2">
+      <div class="phase-big-num">2</div>
+      <div class="phase-week-label">Week 2 · Days 8–14</div>
+      <div class="phase-name">Education &amp; Product Understanding</div>
+      <div class="phase-goal">Introduce nWorks features with clear operational benefits. Show — not just tell — through demos, before/afters, and educational posts.</div>
+    </div>
+    <div class="phase-block p3">
+      <div class="phase-big-num">3</div>
+      <div class="phase-week-label">Week 3 · Days 15–21</div>
+      <div class="phase-name">Trust &amp; Social Proof</div>
+      <div class="phase-goal">Build authority through compliance case studies, measurable results, and Australian-first differentiation against global competitors.</div>
+    </div>
+    <div class="phase-block p4">
+      <div class="phase-big-num">4</div>
+      <div class="phase-week-label">Week 4 · Days 22–30</div>
+      <div class="phase-name">Lead Generation &amp; Conversion</div>
+      <div class="phase-goal">Drive demo bookings and conversion-focused outreach with urgency, direct offers, and clear calls to action for warm audiences.</div>
+    </div>
+  </div>
+
+  <!-- ── STATS ROW ── -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num">30</div>
+      <div class="stat-lbl">Days of Content</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">2</div>
+      <div class="stat-lbl">Platforms</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">8+</div>
+      <div class="stat-lbl">Content Formats</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">3</div>
+      <div class="stat-lbl">Industry Verticals</div>
+    </div>
+  </div>
+
+  <!-- ── CONTENT MIX ── -->
+  <div style="margin-bottom: 8px;">
+    <div class="section-tag">Content Intelligence</div>
+    <div class="section-title">Content Mix Overview</div>
+  </div>
+
+  <div class="mix-row">
+    <div class="mix-box">
+      <div class="mix-box-title">Platform Distribution (30 Days)</div>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-meta"><span>LinkedIn</span><span>40% · 12 Posts</span></div>
+          <div class="bar-track"><div class="bar-fill fill-li" style="width:40%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span>Facebook</span><span>33% · 10 Posts</span></div>
+          <div class="bar-track"><div class="bar-fill fill-fb" style="width:33%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span>Both Platforms</span><span>27% · 8 Posts</span></div>
+          <div class="bar-track"><div class="bar-fill fill-bo" style="width:27%"></div></div>
+        </div>
+      </div>
+      <div class="pl-row">
+        <div class="pl-item"><div class="pl-dot" style="background:#0077B5"></div>LinkedIn</div>
+        <div class="pl-item"><div class="pl-dot" style="background:#1877F2"></div>Facebook</div>
+        <div class="pl-item"><div class="pl-dot" style="background:#6366f1"></div>Both</div>
+      </div>
+    </div>
+    <div class="mix-box">
+      <div class="mix-box-title">Content Format Breakdown</div>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-meta"><span>Text Posts &amp; Authority</span><span>30%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-p1" style="width:30%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span>Graphics &amp; Infographics</span><span>25%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-p2" style="width:25%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span>Video &amp; Screen Recordings</span><span>20%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-p3" style="width:20%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span>Carousels &amp; Case Studies</span><span>15%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-p4" style="width:15%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span>Polls &amp; Interactive</span><span>10%</span></div>
+          <div class="bar-track"><div class="bar-fill fill-p5" style="width:10%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EXECUTION FRAMEWORK ── -->
+  <div class="framework-box">
+    <div class="fw-icon">⚙️</div>
+    <div>
+      <div class="fw-title">Standard Execution Framework — Applies Every Single Day</div>
+      <div class="fw-text">For every post: (1) Design visuals or record mobile content specific to the day's theme → (2) Write platform-optimised caption with the day's hook → (3) Schedule at the recommended peak time → (4) Engage with every comment within the first 60 minutes → (5) Track impressions, comments, profile visits, and inbound DMs → (6) Boost with small paid budget if organic engagement exceeds expectations within 2 hours.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ════════════════ WEEK 1 ════════════════ -->
+  <div class="week-banner wb-w1">
+    <div>
+      <div class="wb-phase-lbl">Phase 1 · Days 1–7</div>
+      <div class="wb-title">Awareness &amp; Pain Point Positioning</div>
+      <div class="wb-goal">Build audience recognition and emotionally surface the operational frustrations your target market experiences daily across security, cleaning, and labour-hire operations.</div>
+    </div>
+    <div class="wb-badge">7 Posts · LinkedIn &amp; Facebook</div>
+  </div>
+
+  <div class="days-grid">
+
+    <!-- DAY 1 -->
+    <div class="day-card bc-w1">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 01</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Visibility Problem</div>
+        <div class="dc-format">Text Post</div>
+        <div class="dc-obj">Introduce operational visibility gaps in security operations. Connect emotionally with managers who lack real-time oversight of their mobile workforce.</div>
+        <div class="dc-hook">"Do you actually know if your security officer is on site right now — or are you trusting a phone call from 3 hours ago?"</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#SecurityIndustry</span>
+          <span class="dc-tag">#WorkforceManagement</span>
+          <span class="dc-tag">#AustralianBusiness</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Tue–Thu · 8–9am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-card bc-w1">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 02</span>
+          <span class="platform-pill pp-fb">Facebook</span>
+        </div>
+        <div class="dc-theme">Payroll &amp; Compliance Pain</div>
+        <div class="dc-format">Image Post</div>
+        <div class="dc-obj">Surface manual payroll calculation pain points and the hidden risk of Award-calculation errors that quietly cost Australian security and cleaning businesses thousands.</div>
+        <div class="dc-hook">"That 3am payroll run shouldn't still be happening in 2025. Especially when Award calculations are wrong half the time."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#PayrollAustralia</span>
+          <span class="dc-tag">#FairWork</span>
+          <span class="dc-tag">#CleaningBusiness</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Wed · 6–8pm AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-card bc-w1">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 03</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Industry Research Poll</div>
+        <div class="dc-format">LinkedIn Poll</div>
+        <div class="dc-obj">Engage audience and collect real operational insights. Data from this poll feeds directly into Day 5 authority content — making it a two-post campaign within the campaign.</div>
+        <div class="dc-hook">"Quick poll: What's your #1 scheduling headache right now?" — Options: Staff No-Shows · Payroll Errors · Compliance Gaps · All Three</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#LabourHire</span>
+          <span class="dc-tag">#Operations</span>
+          <span class="dc-tag">#nWorks</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Mon · 9–10am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-card bc-w1">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 04</span>
+          <span class="platform-pill pp-bo">Both Platforms</span>
+        </div>
+        <div class="dc-theme">Offline Operations Challenge</div>
+        <div class="dc-format">Graphic Post</div>
+        <div class="dc-obj">Showcase the operational challenge of managing remote sites with no internet — a uniquely Australian reality for security patrols in industrial and rural locations.</div>
+        <div class="dc-hook">"Remote site. No internet. Your team still needs to clock in, log incidents, and prove they were there. What's your plan?"</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#RemoteWork</span>
+          <span class="dc-tag">#SecurityOperations</span>
+          <span class="dc-tag">#OfflineFirst</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Thu · 7–9am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 5 -->
+    <div class="day-card bc-w1">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 05</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Authority: Poll Follow-Up</div>
+        <div class="dc-format">Follow-Up Text Post</div>
+        <div class="dc-obj">Share Day 3 poll insights and synthesise the industry trends. Position nWorks as a listening brand that understands the market — not just a vendor selling software.</div>
+        <div class="dc-hook">"You voted. 67% said payroll errors are the #1 headache. Here's what that tells us about the state of workforce management in Australia right now."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#IndustryInsights</span>
+          <span class="dc-tag">#WorkforceData</span>
+          <span class="dc-tag">#AustralianOps</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Fri · 10–11am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 6 -->
+    <div class="day-card bc-w1">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 06</span>
+          <span class="platform-pill pp-fb">Facebook</span>
+        </div>
+        <div class="dc-theme">Costly Operational Losses</div>
+        <div class="dc-format">Video (3–5 min)</div>
+        <div class="dc-obj">Discuss the 3 biggest hidden operational costs in security and cleaning businesses. Anchor the financial problem before any product solution is introduced.</div>
+        <div class="dc-hook">"3 things quietly bleeding money from your operations — and none of them are obvious until you actually do the maths."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#BusinessGrowth</span>
+          <span class="dc-tag">#OperationalEfficiency</span>
+          <span class="dc-tag">#SecurityBiz</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Sat · 10am–12pm AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 7 -->
+    <div class="day-card bc-w1">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 07</span>
+          <span class="platform-pill pp-fb">Facebook</span>
+        </div>
+        <div class="dc-theme">Cleaning Industry Frustration</div>
+        <div class="dc-format">Text Post</div>
+        <div class="dc-obj">Target cleaning company owners directly with a hyper-relatable scenario. Build emotional resonance and community connection before introducing any product messaging.</div>
+        <div class="dc-hook">"Monday morning. 6am. The cleaner didn't show up. The site manager is calling. The client is already on email. Sound familiar?"</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#CommercialCleaning</span>
+          <span class="dc-tag">#CleaningIndustry</span>
+          <span class="dc-tag">#SmallBusiness</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Mon · 6–8am AEST</span>
+      </div>
+    </div>
+
+  </div><!-- end Week 1 grid -->
+
+  <hr class="divider">
+
+  <!-- ════════════════ WEEK 2 ════════════════ -->
+  <div class="week-banner wb-w2">
+    <div>
+      <div class="wb-phase-lbl">Phase 2 · Days 8–14</div>
+      <div class="wb-title">Education &amp; Product Understanding</div>
+      <div class="wb-goal">Introduce nWorks features and demonstrate tangible operational benefits. Show the solution through screen recordings, educational posts, and concrete before/after comparisons.</div>
+    </div>
+    <div class="wb-badge">7 Posts · LinkedIn &amp; Facebook</div>
+  </div>
+
+  <div class="days-grid">
+
+    <!-- DAY 8 -->
+    <div class="day-card bc-w2">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 08</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Modern Award Compliance</div>
+        <div class="dc-format">Carousel (6 Slides)</div>
+        <div class="dc-obj">Educate the audience about Modern Award complexities specific to security, cleaning, and labour-hire. Become the compliance authority before positioning nWorks as the tool.</div>
+        <div class="dc-hook">"There are 5 Modern Award clauses your security or cleaning business could be breaching right now — without knowing it. Slide 1 of 6."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#ModernAwards</span>
+          <span class="dc-tag">#FairWorkAustralia</span>
+          <span class="dc-tag">#HRCompliance</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Tue · 9–10am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 9 -->
+    <div class="day-card bc-w2">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 09</span>
+          <span class="platform-pill pp-fb">Facebook</span>
+        </div>
+        <div class="dc-theme">Offline Functionality Demo</div>
+        <div class="dc-format">Screen Recording</div>
+        <div class="dc-obj">Demonstrate offline check-in and incident logging live on screen. Show — not just tell — how nWorks continues working without a mobile or wifi signal.</div>
+        <div class="dc-hook">"Watch this — 12am, remote site, zero signal. Staff clock in, log the patrol, sync automatically when back in range. No manual catch-up."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#OfflineApp</span>
+          <span class="dc-tag">#SecurityTech</span>
+          <span class="dc-tag">#PatrolTracking</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Wed · 12–2pm AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 10 -->
+    <div class="day-card bc-w2">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 10</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">GPS Patrol Tracking</div>
+        <div class="dc-format">Educational Post</div>
+        <div class="dc-obj">Explain native GPS patrol tracking and connect live officer location data directly to client contract confidence and operational accountability.</div>
+        <div class="dc-hook">"You hired three new supervisors last month. Can you tell me — right now — where all three are? Or are you trusting a WhatsApp message from an hour ago?"</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#GPSTracking</span>
+          <span class="dc-tag">#SecurityManagement</span>
+          <span class="dc-tag">#LiveOps</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Thu · 8–10am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 11 -->
+    <div class="day-card bc-w2">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 11</span>
+          <span class="platform-pill pp-bo">Both Platforms</span>
+        </div>
+        <div class="dc-theme">Payroll Automation Results</div>
+        <div class="dc-format">Before/After Graphic</div>
+        <div class="dc-obj">Show measurable payroll automation benefits with a concrete before/after comparison. Make the time savings visceral — convert abstract efficiency into real hours recovered.</div>
+        <div class="dc-hook">"Before nWorks: 4 hours every Thursday night calculating Award rates manually. After nWorks: 22 minutes. Fully automated. Same accuracy."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#PayrollAutomation</span>
+          <span class="dc-tag">#TimeIsMoney</span>
+          <span class="dc-tag">#AwardRates</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Mon · 7–9am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 12 -->
+    <div class="day-card bc-w2">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 12</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Future Client Demands</div>
+        <div class="dc-format">Thought Leadership Post</div>
+        <div class="dc-obj">Explain rising compliance expectations from enterprise clients. Position nWorks as the forward-looking solution for businesses aiming to win larger contracts in the next 2 years.</div>
+        <div class="dc-hook">"By 2026, enterprise clients will require live compliance dashboards as a standard procurement condition. Is your operation ready to prove it on demand?"</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#FutureOfWork</span>
+          <span class="dc-tag">#B2BAustralia</span>
+          <span class="dc-tag">#Procurement</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Wed · 9–11am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 13 -->
+    <div class="day-card bc-w2">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 13</span>
+          <span class="platform-pill pp-fb">Facebook</span>
+        </div>
+        <div class="dc-theme">Labour Hire Complexity</div>
+        <div class="dc-format">Text Post</div>
+        <div class="dc-obj">Speak directly to labour hire operational complexity — multiple sites, multiple Modern Awards, and high staff turnover managed simultaneously without a centralised system.</div>
+        <div class="dc-hook">"30 workers. 4 active sites. 3 different Modern Awards. That's just Tuesday. Managing all of it from a spreadsheet should honestly be illegal."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#LabourHireAustralia</span>
+          <span class="dc-tag">#WorkforceSolutions</span>
+          <span class="dc-tag">#MultiSiteOps</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Tue · 6–8pm AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 14 -->
+    <div class="day-card bc-w2">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 14</span>
+          <span class="platform-pill pp-bo">Both Platforms</span>
+        </div>
+        <div class="dc-theme">Product Introduction</div>
+        <div class="dc-format">Founder Video (2–3 min)</div>
+        <div class="dc-obj">After 13 days of problem-focused content, introduce nWorks directly in the founder's authentic voice. No corporate polish — just the real reason nWorks was built.</div>
+        <div class="dc-hook">"We built nWorks for one reason: managing a security or cleaning business in Australia is unreasonably hard. Here's what we've built to change that."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#nWorks</span>
+          <span class="dc-tag">#AustralianSaaS</span>
+          <span class="dc-tag">#WorkforceTech</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Fri · 11am–1pm AEST</span>
+      </div>
+    </div>
+
+  </div><!-- end Week 2 grid -->
+
+  <hr class="divider">
+
+  <!-- ════════════════ WEEK 3 ════════════════ -->
+  <div class="week-banner wb-w3">
+    <div>
+      <div class="wb-phase-lbl">Phase 3 · Days 15–21</div>
+      <div class="wb-title">Trust &amp; Social Proof</div>
+      <div class="wb-goal">Build authority through compliance case studies, measurable client results, integration storytelling, and clear Australian-first differentiation against global competitors.</div>
+    </div>
+    <div class="wb-badge">7 Posts · LinkedIn &amp; Facebook</div>
+  </div>
+
+  <div class="days-grid">
+
+    <!-- DAY 15 -->
+    <div class="day-card bc-w3">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 15</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Australian-Built Trust</div>
+        <div class="dc-format">Authority Post</div>
+        <div class="dc-obj">Highlight nWorks' Australian market focus and genuine local knowledge. Draw a clear line between global workforce platforms that guess at Australian law and a tool built by people who live it.</div>
+        <div class="dc-hook">"We're not a US company trying to understand Australian Awards. We're built here — by people who've managed security rosters at 2am on a public holiday."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#MadeInAustralia</span>
+          <span class="dc-tag">#AussieTech</span>
+          <span class="dc-tag">#BuiltLocal</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Mon · 9–10am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 16 -->
+    <div class="day-card bc-w3">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 16</span>
+          <span class="platform-pill pp-fb">Facebook</span>
+        </div>
+        <div class="dc-theme">Time Savings Case Study</div>
+        <div class="dc-format">Case Study Graphic</div>
+        <div class="dc-obj">Show measurable time-saving results from real operational data. Convert abstract efficiency claims into concrete, believable hours-per-week numbers.</div>
+        <div class="dc-hook">"One regional security business saved 14 hours per week after switching to nWorks. Here's exactly where those hours came from — broken down by function."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#CaseStudy</span>
+          <span class="dc-tag">#ROI</span>
+          <span class="dc-tag">#SecurityBusiness</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Tue · 12–2pm AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 17 -->
+    <div class="day-card bc-w3">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 17</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Fair Work Audit Readiness</div>
+        <div class="dc-format">Compliance Post</div>
+        <div class="dc-obj">Educate audience on audit preparedness and the growing risk of Fair Work investigations in the security sector. Position nWorks as the compliance safety net — not a burden.</div>
+        <div class="dc-hook">"If Fair Work knocked on your door tomorrow and asked for 6 months of shift records, overtime logs, and Award calculations — how long would it take you to find them?"</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#FairWorkAustralia</span>
+          <span class="dc-tag">#ComplianceAudit</span>
+          <span class="dc-tag">#EmployerRisk</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Wed · 9–11am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 18 -->
+    <div class="day-card bc-w3">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 18</span>
+          <span class="platform-pill pp-bo">Both Platforms</span>
+        </div>
+        <div class="dc-theme">Xero &amp; MYOB Integration</div>
+        <div class="dc-format">Integration Graphic</div>
+        <div class="dc-obj">Promote seamless Xero and MYOB integrations. Eliminate the "but we already use X" objection before it surfaces in any sales conversation.</div>
+        <div class="dc-hook">"nWorks → Xero. Done. No double entry. No Thursday-night reconciliation nightmare. Your bookkeeper will actually thank you."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#Xero</span>
+          <span class="dc-tag">#MYOB</span>
+          <span class="dc-tag">#PayrollIntegration</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Thu · 8–10am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 19 -->
+    <div class="day-card bc-w3">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 19</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Objection Handling</div>
+        <div class="dc-format">Empathy Post</div>
+        <div class="dc-obj">Address the fear of switching workforce systems directly. Acknowledge the hesitation with genuine empathy, then reframe the true risk as staying with a broken status quo.</div>
+        <div class="dc-hook">"We know — you tried two workforce platforms in the last 18 months and both let you down. That's exactly why we built nWorks differently from the start."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#TechAdoption</span>
+          <span class="dc-tag">#WorkforceTech</span>
+          <span class="dc-tag">#SwitchCosts</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Mon · 8–10am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 20 -->
+    <div class="day-card bc-w3">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 20</span>
+          <span class="platform-pill pp-fb">Facebook</span>
+        </div>
+        <div class="dc-theme">Digital Proof &amp; Verification</div>
+        <div class="dc-format">Scenario Post</div>
+        <div class="dc-obj">Show the value of digital audit trails through a real-world client dispute scenario. Make compliance record-keeping feel urgent and immediately necessary.</div>
+        <div class="dc-hook">"Your client calls to dispute the overnight shift. They say the officer wasn't on site at 2am. You need to prove it — right now. How long does that take you today?"</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#AuditTrail</span>
+          <span class="dc-tag">#ProofOfWork</span>
+          <span class="dc-tag">#SecurityServices</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Fri · 10am–12pm AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 21 -->
+    <div class="day-card bc-w3">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 21</span>
+          <span class="platform-pill pp-bo">Both Platforms</span>
+        </div>
+        <div class="dc-theme">EOFY Compliance Checklist</div>
+        <div class="dc-format">Carousel (8 Slides)</div>
+        <div class="dc-obj">Provide genuinely valuable EOFY compliance content as a give-before-you-ask moment. An 8-point checklist that business owners can act on today — demonstrating expertise through practical delivery.</div>
+        <div class="dc-hook">"The 8-point compliance checklist every Australian security and cleaning business needs before 30 June. Save this — you'll thank us later."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#EOFY</span>
+          <span class="dc-tag">#ComplianceChecklist</span>
+          <span class="dc-tag">#HRTools</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Wed · 8–10am AEST</span>
+      </div>
+    </div>
+
+  </div><!-- end Week 3 grid -->
+
+  <hr class="divider">
+
+  <!-- ════════════════ WEEK 4 ════════════════ -->
+  <div class="week-banner wb-w4">
+    <div>
+      <div class="wb-phase-lbl">Phase 4 · Days 22–30</div>
+      <div class="wb-title">Lead Generation &amp; Conversion</div>
+      <div class="wb-goal">Drive demo bookings and direct conversion through urgency-based offers, limited availability framing, live product walkthroughs, and clear calls to action for a now-warm audience.</div>
+    </div>
+    <div class="wb-badge">9 Posts · LinkedIn &amp; Facebook</div>
+  </div>
+
+  <div class="days-grid">
+
+    <!-- DAY 22 -->
+    <div class="day-card bc-w4">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 22</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Early Access Offer</div>
+        <div class="dc-format">Offer Post</div>
+        <div class="dc-obj">Launch direct conversion messaging with a limited early-access opportunity. Create genuine urgency without aggressive selling — lead with what's included.</div>
+        <div class="dc-hook">"We're onboarding 10 businesses this month — with white-glove setup, dedicated onboarding, and locked-in founding pricing. Here's exactly what's included."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#EarlyAccess</span>
+          <span class="dc-tag">#nWorks</span>
+          <span class="dc-tag">#BookADemo</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Mon · 9–10am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 23 -->
+    <div class="day-card bc-w4">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 23</span>
+          <span class="platform-pill pp-fb">Facebook</span>
+        </div>
+        <div class="dc-theme">Live Product Demo</div>
+        <div class="dc-format">Product Walkthrough Video</div>
+        <div class="dc-obj">Demonstrate real-world workflow usage in an authentic, unscripted format. No slides, no pitch deck — five minutes of nWorks handling a real Monday morning security operation.</div>
+        <div class="dc-hook">"5 minutes. No slides. No pitch. Just watch nWorks handle a real Monday morning in a security operation — roster to payroll, start to finish."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#ProductDemo</span>
+          <span class="dc-tag">#WatchThis</span>
+          <span class="dc-tag">#SaaS</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Tue · 12–2pm AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 24 -->
+    <div class="day-card bc-w4">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 24</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Competitive Differentiation</div>
+        <div class="dc-format">Comparison Text Post</div>
+        <div class="dc-obj">Create urgency through clear competitor differentiation. Highlight what global generic platforms fundamentally miss about Australian compliance — name the gap, not the competitor.</div>
+        <div class="dc-hook">"Deputy doesn't know what a Security Industry Award is. Connecteam wasn't built for Australian payroll. We were — and that single difference changes everything."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#WorkforceSoftware</span>
+          <span class="dc-tag">#AustralianCompliance</span>
+          <span class="dc-tag">#BuiltForAustralia</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Wed · 9–11am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 25 -->
+    <div class="day-card bc-w4">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 25</span>
+          <span class="platform-pill pp-bo">Both Platforms</span>
+        </div>
+        <div class="dc-theme">EOFY Urgency Push</div>
+        <div class="dc-format">Urgency Graphic</div>
+        <div class="dc-obj">Tie nWorks directly to the EOFY compliance calendar. Create genuine time-based urgency around getting payroll audit-ready before 30 June.</div>
+        <div class="dc-hook">"30 June is 5 weeks away. Is your payroll completely audit-ready? Can you produce 12 months of Award-compliant records in under one hour?"</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#EOFY2026</span>
+          <span class="dc-tag">#TaxTime</span>
+          <span class="dc-tag">#PayrollAudit</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Thu · 8–10am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 26 -->
+    <div class="day-card bc-w4">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 26</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Price Objection: ROI Frame</div>
+        <div class="dc-format">Cost vs Risk Text Post</div>
+        <div class="dc-obj">Reframe price as a compliance investment rather than a software expense. Anchor the cost against the real financial consequence of a Fair Work breach.</div>
+        <div class="dc-hook">"A Fair Work penalty for Award underpayment starts at $16,500 per breach. Our platform costs a fraction of that per year — and prevents exactly that scenario."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#CostOfNonCompliance</span>
+          <span class="dc-tag">#FairWorkPenalty</span>
+          <span class="dc-tag">#RiskManagement</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Mon · 9–11am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 27 -->
+    <div class="day-card bc-w4">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 27</span>
+          <span class="platform-pill pp-fb">Facebook</span>
+        </div>
+        <div class="dc-theme">Cleaning Owner Community</div>
+        <div class="dc-format">Community Engagement Post</div>
+        <div class="dc-obj">Re-engage the cleaning company audience with Monday-morning relatability. Warm final-week prospects with community before the hard conversion push on Day 29.</div>
+        <div class="dc-hook">"To every cleaning business owner running their Monday morning shift check from a personal phone at 5:45am — we see you. This post is specifically for you."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#CleaningBusiness</span>
+          <span class="dc-tag">#SmallBusinessAustralia</span>
+          <span class="dc-tag">#MondayMorning</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Mon · 6–8am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 28 -->
+    <div class="day-card bc-w4">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 28</span>
+          <span class="platform-pill pp-li">LinkedIn</span>
+        </div>
+        <div class="dc-theme">Campaign Reflection</div>
+        <div class="dc-format">Summary &amp; Authority Post</div>
+        <div class="dc-obj">Build brand relationships by reflecting on 28 days of community engagement. Show that nWorks listens — not just broadcasts — and that this campaign was a conversation, not a monologue.</div>
+        <div class="dc-hook">"28 days of talking openly about the problems no one mentions in Australian workforce management. Here's what you told us — and what it confirms about why nWorks exists."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#CommunityInsights</span>
+          <span class="dc-tag">#nWorks</span>
+          <span class="dc-tag">#WorkforceAustralia</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Wed · 10–11am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 29 -->
+    <div class="day-card bc-w4">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 29</span>
+          <span class="platform-pill pp-bo">Both Platforms</span>
+        </div>
+        <div class="dc-theme">Limited Availability — Final Push</div>
+        <div class="dc-format">Urgency Offer Graphic</div>
+        <div class="dc-obj">Create direct booking urgency with a limited-slot frame. The hardest conversion push of the campaign — make the cost of waiting tangible and immediate.</div>
+        <div class="dc-hook">"3 onboarding slots remaining this month. After that, June waitlist. If you've been watching this space — now is the time to book a demo."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#LimitedAvailability</span>
+          <span class="dc-tag">#BookADemo</span>
+          <span class="dc-tag">#nWorks</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Thu · 9–11am AEST</span>
+      </div>
+    </div>
+
+    <!-- DAY 30 -->
+    <div class="day-card bc-w4">
+      <div class="dc-top">
+        <div class="dc-meta">
+          <span class="dc-daynum">DAY 30</span>
+          <span class="platform-pill pp-bo">Both Platforms</span>
+        </div>
+        <div class="dc-theme">Thank You &amp; What's Next</div>
+        <div class="dc-format">Founder Video (3–5 min)</div>
+        <div class="dc-obj">Close the 30-day campaign authentically and drive ongoing demo bookings. Personal, genuine, forward-looking — leave the door wide open for future engagement and ongoing community growth.</div>
+        <div class="dc-hook">"30 days ago we started sharing the problems no one talks about in Australian workforce management. Thank you for following. Here's exactly where nWorks is headed next."</div>
+        <div class="dc-tags">
+          <span class="dc-tag">#ThankYou</span>
+          <span class="dc-tag">#nWorks</span>
+          <span class="dc-tag">#WorkforceManagement</span>
+        </div>
+      </div>
+      <div class="dc-footer">
+        <span class="dc-footer-lbl">Post At:</span>
+        <span class="dc-time-badge">Fri · 11am–1pm AEST</span>
+      </div>
+    </div>
+
+  </div><!-- end Week 4 grid -->
+
+  <hr class="divider">
+
+  <!-- ════════════════ AFTER 30 DAYS ════════════════ -->
+  <div class="after-hero">
+    <div class="ah-tag">Post-Campaign Growth Strategy</div>
+    <div class="ah-title">After 30 Days —<br>Optimisation &amp; Scale</div>
+    <div class="ah-sub">The 30-day campaign builds awareness and converts first movers. The real long-term growth happens in what follows — structured across three overlapping phases.</div>
+  </div>
+
+  <div style="margin: 36px 0 12px;">
+    <div class="section-tag">Phases A · B · C</div>
+    <div class="section-title">Three Growth Phases</div>
+    <p class="section-sub">Post-campaign strategy is structured across three phases, each building on the audience, data, and creative assets developed during the 30-day sprint.</p>
+  </div>
+
+  <div class="growth-phases">
+
+    <div class="gp-card">
+      <div class="gp-num">Phase A · Month 2</div>
+      <div class="gp-title">Retargeting &amp; Paid Acquisition</div>
+      <div class="gp-desc">Convert warm audiences who engaged with the campaign but didn't book. Launch paid campaigns using the creative that already proved organic traction.</div>
+      <ul class="gp-items">
+        <li class="gp-item"><span class="gp-arrow">→</span>Retarget video viewers (75%+ watch time) with demo offer</li>
+        <li class="gp-item"><span class="gp-arrow">→</span>Launch LinkedIn Lead Gen Ads targeting operations managers</li>
+        <li class="gp-item"><span class="gp-arrow">→</span>Facebook retargeting for website visitors and page engagers</li>
+        <li class="gp-item"><span class="gp-arrow">→</span>A/B test best organic posts as paid creative</li>
+      </ul>
+    </div>
+
+    <div class="gp-card">
+      <div class="gp-num">Phase B · Month 3</div>
+      <div class="gp-title">Content Authority &amp; SEO</div>
+      <div class="gp-desc">Build long-term organic search presence around the compliance, rostering, and payroll keywords the target audience is already searching in Australia.</div>
+      <ul class="gp-items">
+        <li class="gp-item"><span class="gp-arrow">→</span>Publish SEO-focused blog articles on Award-compliance keywords</li>
+        <li class="gp-item"><span class="gp-arrow">→</span>Create industry landing pages: Security · Cleaning · Labour Hire</li>
+        <li class="gp-item"><span class="gp-arrow">→</span>Launch downloadable compliance resource as a lead magnet</li>
+        <li class="gp-item"><span class="gp-arrow">→</span>Build email nurture sequences for inbound leads</li>
+      </ul>
+    </div>
+
+    <div class="gp-card">
+      <div class="gp-num">Phase C · Month 4+</div>
+      <div class="gp-title">Partnership &amp; Scale</div>
+      <div class="gp-desc">Leverage partner networks for referral growth. Implement client social proof at scale and expand into Google Ads for high-intent search traffic.</div>
+      <ul class="gp-items">
+        <li class="gp-item"><span class="gp-arrow">→</span>Partner with Xero bookkeepers and compliance consultants</li>
+        <li class="gp-item"><span class="gp-arrow">→</span>Publish client case studies and testimonials on homepage</li>
+        <li class="gp-item"><span class="gp-arrow">→</span>Launch referral incentive programme for existing clients</li>
+        <li class="gp-item"><span class="gp-arrow">→</span>Expand to Google Ads for workforce management search terms</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- PROJECTED BENEFITS -->
+  <div style="margin: 44px 0 12px;">
+    <div class="section-tag">Projected Outcomes</div>
+    <div class="section-title">Expected Benefits</div>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">📈</div>
+      <div class="benefit-text">Higher inbound demo bookings from pre-qualified Australian businesses ready to evaluate</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🛡️</div>
+      <div class="benefit-text">Improved trust and brand authority through compliance positioning and client social proof</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <div class="benefit-text">Reduced sales friction due to better-educated inbound prospects who already understand nWorks</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🔍</div>
+      <div class="benefit-text">Stronger search engine visibility across Australian workforce software and compliance keywords</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">💰</div>
+      <div class="benefit-text">Better paid advertising conversion rates using proven organic creative as ad creative</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🤝</div>
+      <div class="benefit-text">Recurring revenue growth through referral partnerships, Xero bookkeeper channels, and retargeting funnels</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🇦🇺</div>
+      <div class="benefit-text">Long-term positioning as the dominant compliance-first platform for Australian security and cleaning</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">📧</div>
+      <div class="benefit-text">Scalable email nurture pipeline converting longer-cycle prospects over 60–90 day decision windows</div>
+    </div>
+  </div>
+
+  <!-- LONG-TERM OUTCOME -->
+  <div class="outcome-band">
+    <div class="ob-label">Long-Term Strategic Objective</div>
+    <div class="ob-text">"The objective of this roadmap is not just to generate immediate leads — it is to establish nWorks as the dominant, compliance-first workforce management platform for Australian security, cleaning, and labour-hire operations. By consistently positioning around operational realism, compliance automation, offline capability, and Australian-built trust, nWorks can permanently differentiate from global generic tools and build a sustainable, defensible market position."</div>
+    <div class="ob-contact">nWorks · hello@nworks.online · 1300 702 830 · nworks.online</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <div class="footer-logo">nWorks by On5 Solutions</div>
+    <div class="footer-sub">Workforce Management for Australian Security, Cleaning &amp; Labour-Hire Businesses</div>
+    <div class="footer-sub" style="margin-top:6px; color:#ccc;">Confidential Document · Prepared May 2026 · hello@nworks.online</div>
+  </div>
+
+</div><!-- end .page -->
+</body>
+</html>

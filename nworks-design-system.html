@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nWorks Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   DESIGN SYSTEM SHELL
+═══════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── EXACT TOKENS FROM NWORKS.ONLINE ── */
+  --bg:          #ffffff;
+  --bg-soft:     #f6f8fb;
+  --bg-dark:     #0f172a;
+  --card:        #ffffff;
+  --text:        #101828;
+  --muted:       #667085;
+  --line:        #e4e7ec;
+  --green:       #3ddc64;
+  --green-dark:  #22b34a;
+  --purple:      #8b5cf6;
+  --shadow:      0 10px 30px rgba(16,24,40,.08);
+  --radius:      22px;
+  --max:         1160px;
+
+  /* ── DERIVED / EXTENDED TOKENS ── */
+  --text-mid:    #344054;
+  --text-sub:    #475467;
+  --green-txt:   #146c2e;
+  --green-bg:    #eefbf2;
+  --green-brd:   #c3e6d0;
+  --pill-bg:     #eef2f6;
+  --btn-dark:    #0b1220;
+  --notice-bg:   #f8fafc;
+  --dark-2:      #111827;
+  --dark-3:      #1f2937;
+
+  /* ── SYSTEM ── */
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg-soft);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── LAYOUT ── */
+.ds-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+
+.ds-nav {
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  padding: 0 0 32px;
+}
+.ds-nav-logo {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 15px; font-weight: 900; letter-spacing: -0.04em; color: var(--text);
+}
+.ds-nav-logo-mark {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--green); display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; color: var(--btn-dark);
+}
+.ds-nav-logo span { color: var(--green-dark); }
+.ds-nav-section {
+  padding: 16px 20px 6px;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted);
+}
+.ds-nav-link {
+  display: block; padding: 8px 20px;
+  font-size: 13px; font-weight: 500; color: var(--text-sub);
+  text-decoration: none; transition: .15s;
+  border-left: 2px solid transparent; margin-left: -1px;
+}
+.ds-nav-link:hover { background: var(--bg-soft); color: var(--text); }
+.ds-nav-link.active {
+  color: var(--green-dark); background: var(--green-bg);
+  border-left-color: var(--green-dark); font-weight: 600;
+}
+
+.ds-main { padding: 48px; max-width: 960px; }
+
+/* ── PAGE HEADER ── */
+.ds-page-head {
+  margin-bottom: 48px; padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.ds-page-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green-bg); color: var(--green-txt);
+  border: 1px solid var(--green-brd);
+  border-radius: 999px; padding: 5px 14px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.ds-page-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.ds-page-title {
+  font-size: 38px; font-weight: 900; letter-spacing: -0.04em;
+  color: var(--text); line-height: 1.1; margin-bottom: 10px;
+}
+.ds-page-title span { color: var(--green-dark); }
+.ds-page-sub { font-size: 15px; color: var(--muted); max-width: 540px; line-height: 1.65; }
+
+/* ── SECTION ── */
+.ds-section { margin-bottom: 64px; }
+.ds-section-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--text-mid); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.ds-section-title::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+
+/* ── TOKEN CARDS ── */
+.token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.token-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; overflow: hidden;
+}
+.token-swatch { height: 72px; }
+.token-info { padding: 10px 12px; }
+.token-name { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.token-hex { font-size: 11px; color: var(--muted); font-family: 'SF Mono', 'Fira Code', monospace; }
+.token-var { font-size: 10px; color: #aaa; font-family: monospace; margin-top: 2px; }
+
+/* ── COLOR ROLE TABLE ── */
+.role-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.role-table th {
+  background: var(--bg-soft); padding: 10px 14px; text-align: left;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); border-bottom: 1px solid var(--line);
+}
+.role-table td { padding: 11px 14px; font-size: 13px; color: var(--text-mid); border-bottom: 1px solid var(--line-soft, #f0f2f5); }
+.role-table td:first-child { font-weight: 600; color: var(--text); width: 160px; }
+.role-table td code { font-family: monospace; font-size: 12px; background: var(--bg-soft); padding: 2px 6px; border-radius: 4px; color: var(--green-dark); }
+.role-table tr:last-child td { border-bottom: none; }
+.role-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: middle; margin-right: 8px; border: 1px solid rgba(0,0,0,0.08); }
+
+/* ── TYPOGRAPHY DEMO ── */
+.type-stack { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.type-row {
+  padding: 20px 24px; border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: 140px 1fr 180px;
+  align-items: center; gap: 16px;
+}
+.type-row:last-child { border-bottom: none; }
+.type-meta { }
+.type-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.type-spec { font-size: 10px; color: #aaa; font-family: monospace; line-height: 1.6; }
+.type-sample { }
+.type-tag { display: inline-block; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; font-size: 10px; font-family: monospace; color: var(--muted); }
+
+/* ── SPACING ── */
+.space-grid { display: flex; flex-direction: column; gap: 8px; }
+.space-row { display: flex; align-items: center; gap: 14px; }
+.space-bar-wrap { flex: 1; height: 28px; background: var(--bg-soft); border-radius: 6px; overflow: hidden; display: flex; align-items: center; }
+.space-bar { height: 100%; background: var(--green); opacity: 0.4; border-radius: 6px; }
+.space-label { font-size: 11px; font-weight: 600; color: var(--text-mid); width: 44px; text-align: right; }
+.space-px { font-size: 11px; color: var(--muted); width: 48px; font-family: monospace; }
+
+/* ── RADIUS ── */
+.radius-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+.radius-item { text-align: center; }
+.radius-box {
+  width: 72px; height: 72px; background: var(--green-bg);
+  border: 2px solid var(--green-brd); margin-bottom: 8px;
+}
+.radius-label { font-size: 10px; font-weight: 700; color: var(--text-mid); margin-bottom: 2px; }
+.radius-val { font-size: 10px; color: var(--muted); font-family: monospace; }
+
+/* ── SHADOW ── */
+.shadow-grid { display: flex; gap: 24px; flex-wrap: wrap; }
+.shadow-item { }
+.shadow-box {
+  width: 120px; height: 80px; background: var(--card);
+  border-radius: 14px; margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.shadow-label { font-size: 10px; font-weight: 700; color: var(--text-mid); margin-bottom: 2px; }
+.shadow-val { font-size: 10px; color: var(--muted); font-family: monospace; max-width: 120px; line-height: 1.4; }
+
+/* ── COMPONENT DISPLAY ── */
+.comp-block {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; overflow: hidden; margin-bottom: 12px;
+}
+.comp-preview {
+  padding: 32px; background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.comp-preview.dark { background: var(--bg-dark); }
+.comp-spec {
+  padding: 16px 20px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+.spec-item { }
+.spec-lbl { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.spec-val { font-size: 12px; color: var(--text-mid); font-family: monospace; }
+
+/* ══════════════════════════════════════
+   ACTUAL nWORKS COMPONENTS (from live site)
+══════════════════════════════════════ */
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px;
+  border-radius: 999px; font-weight: 800; border: 1px solid transparent;
+  font-family: var(--font); font-size: 15px; cursor: pointer;
+  transition: .2s ease; text-decoration: none;
+}
+.btn-primary { background: var(--green); color: var(--btn-dark); border-color: var(--green); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(61,220,100,.26); }
+.btn-ghost { background: #fff; border-color: var(--line); color: var(--text); }
+.btn-ghost:hover { background: #f8fafc; }
+.btn-dark { background: var(--bg-dark); color: #fff; border-color: var(--bg-dark); }
+.btn-sm { min-height: 38px; padding: 0 16px; font-size: 13px; }
+.btn-lg { min-height: 56px; padding: 0 32px; font-size: 17px; }
+
+/* Badge */
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green-bg); color: var(--green-txt);
+  padding: 8px 12px; border-radius: 999px;
+  font-size: .86rem; font-weight: 800;
+}
+.badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-dark); }
+
+/* Pills */
+.pill { background: var(--pill-bg); color: var(--text-mid); padding: 8px 12px; border-radius: 999px; font-size: .92rem; font-weight: 700; display: inline-block; }
+.trust-pill { background: #fff; border: 1px solid var(--line); color: var(--text-mid); padding: 8px 12px; border-radius: 999px; font-size: .92rem; font-weight: 700; display: inline-block; }
+
+/* Kicker */
+.kicker {
+  color: var(--green-dark); font-weight: 800; text-transform: uppercase;
+  letter-spacing: .08em; font-size: .8rem; margin-bottom: 10px; display: block;
+}
+
+/* Text link */
+.text-link { color: var(--green-txt); font-weight: 800; text-decoration: none; }
+
+/* Card */
+.card {
+  background: var(--card); border: 1px solid rgba(16,24,40,.06);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px;
+}
+
+/* Metric */
+.metric { background: var(--bg-soft); padding: 18px; border-radius: 18px; }
+.metric strong { display: block; font-size: 1.7rem; line-height: 1; margin-bottom: 8px; font-weight: 900; }
+.metric p { color: var(--muted); font-size: 14px; margin: 0; }
+
+/* CTA Box */
+.cta-box {
+  background: linear-gradient(135deg, var(--bg-dark), var(--dark-2) 58%, var(--dark-3));
+  color: #fff; border-radius: 28px; padding: 32px;
+}
+.cta-box p { color: rgba(255,255,255,.8); margin: 8px 0 16px; font-size: 14px; }
+.cta-box .btn-ghost-white { background: transparent; border-color: rgba(255,255,255,.2); color: #fff; }
+
+/* Notice */
+.notice {
+  background: var(--notice-bg); border: 1px solid var(--line);
+  padding: 12px 14px; border-radius: 14px; color: var(--muted); font-size: .95rem;
+}
+
+/* Form inputs */
+.form-input {
+  width: 100%; padding: 14px 16px; border: 1px solid var(--line);
+  border-radius: 16px; font: inherit; background: #fff; font-size: 15px;
+  color: var(--text); outline: none; transition: border-color .2s;
+}
+.form-input:focus { border-color: var(--green-dark); }
+.form-label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 14px; color: var(--text); }
+
+/* Nav */
+.demo-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; min-height: 74px;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
+  border: 1px solid rgba(16,24,40,.06); border-radius: 14px;
+}
+.demo-brand { font-size: 1.2rem; font-weight: 900; letter-spacing: -.04em; }
+.demo-brand span { color: var(--green-dark); }
+.demo-links { display: flex; align-items: center; gap: 4px; }
+.demo-link { font-weight: 700; color: var(--text-mid); padding: 8px 12px; border-radius: 999px; font-size: 14px; }
+.demo-link:hover { background: var(--pill-bg); }
+
+/* Hero section */
+.demo-hero {
+  padding: 56px 40px;
+  background: radial-gradient(circle at top right, rgba(139,92,246,.12), transparent 28%),
+              radial-gradient(circle at top left, rgba(61,220,100,.16), transparent 22%);
+  border-radius: 18px; border: 1px solid var(--line);
+}
+.demo-hero h1 { font-size: 52px; line-height: 1.04; letter-spacing: -.04em; margin: 16px 0 16px; }
+.demo-hero p { font-size: 18px; color: var(--text-sub); max-width: 520px; }
+
+/* FAQ */
+.faq-item { border-top: 1px solid var(--line); padding: 16px 0; }
+.faq-summary { font-weight: 800; font-size: 15px; color: var(--text); cursor: pointer; list-style: none; }
+.faq-body { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.65; }
+
+/* Icon box for patterns demo */
+.icon-box {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--green-bg); display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 12px;
+}
+
+/* Grid demos */
+.demo-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.demo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.demo-card {
+  background: var(--card); border: 1px solid rgba(16,24,40,.06);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px;
+}
+.demo-card h3 { font-size: 16px; margin-bottom: 8px; }
+.demo-card p { font-size: 13px; color: var(--muted); }
+
+</style>
+</head>
+<body>
+
+<div class="ds-shell">
+
+  <!-- ════════ SIDEBAR NAV ════════ -->
+  <nav class="ds-nav">
+    <div class="ds-nav-logo">
+      <div class="ds-nav-logo-mark">nW</div>
+      nWorks<span>.</span>
+    </div>
+
+    <div class="ds-nav-section">Foundation</div>
+    <a href="#colors" class="ds-nav-link active">Colors</a>
+    <a href="#typography" class="ds-nav-link">Typography</a>
+    <a href="#spacing" class="ds-nav-link">Spacing</a>
+    <a href="#radius" class="ds-nav-link">Border Radius</a>
+    <a href="#shadows" class="ds-nav-link">Shadows</a>
+
+    <div class="ds-nav-section">Components</div>
+    <a href="#buttons" class="ds-nav-link">Buttons</a>
+    <a href="#badges" class="ds-nav-link">Badges &amp; Pills</a>
+    <a href="#cards" class="ds-nav-link">Cards</a>
+    <a href="#forms" class="ds-nav-link">Forms</a>
+    <a href="#nav-comp" class="ds-nav-link">Navigation</a>
+    <a href="#cta" class="ds-nav-link">CTA Box</a>
+
+    <div class="ds-nav-section">Patterns</div>
+    <a href="#hero" class="ds-nav-link">Hero Section</a>
+    <a href="#grid-patterns" class="ds-nav-link">Grid Layouts</a>
+    <a href="#faq" class="ds-nav-link">FAQ</a>
+  </nav>
+
+
+  <!-- ════════ MAIN CONTENT ════════ -->
+  <main class="ds-main">
+
+    <!-- PAGE HEADER -->
+    <div class="ds-page-head">
+      <div class="ds-page-tag">Design System</div>
+      <h1 class="ds-page-title">nWorks <span>Design System</span></h1>
+      <p class="ds-page-sub">All tokens, components, and patterns extracted directly from nworks.online. Use this as the source of truth for any interface built under the nWorks brand.</p>
+    </div>
+
+
+    <!-- ════════ COLORS ════════ -->
+    <div class="ds-section" id="colors">
+      <div class="ds-section-title">Color Tokens</div>
+
+      <!-- Core Palette -->
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Core Palette</p>
+      <div class="token-grid" style="margin-bottom:24px;">
+        <div class="token-card">
+          <div class="token-swatch" style="background:#ffffff;border-bottom:1px solid var(--line);"></div>
+          <div class="token-info">
+            <div class="token-name">White</div>
+            <div class="token-hex">#ffffff</div>
+            <div class="token-var">--bg / --card</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#f6f8fb;"></div>
+          <div class="token-info">
+            <div class="token-name">Soft White</div>
+            <div class="token-hex">#f6f8fb</div>
+            <div class="token-var">--bg-soft</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#3ddc64;"></div>
+          <div class="token-info">
+            <div class="token-name">Green</div>
+            <div class="token-hex">#3ddc64</div>
+            <div class="token-var">--green</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#22b34a;"></div>
+          <div class="token-info">
+            <div class="token-name">Green Dark</div>
+            <div class="token-hex">#22b34a</div>
+            <div class="token-var">--green-dark</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#8b5cf6;"></div>
+          <div class="token-info">
+            <div class="token-name">Purple</div>
+            <div class="token-hex">#8b5cf6</div>
+            <div class="token-var">--purple</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#0f172a;"></div>
+          <div class="token-info">
+            <div class="token-name">Dark Navy</div>
+            <div class="token-hex">#0f172a</div>
+            <div class="token-var">--bg-dark</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text Palette -->
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Text Palette</p>
+      <div class="token-grid" style="margin-bottom:24px;">
+        <div class="token-card">
+          <div class="token-swatch" style="background:#101828;"></div>
+          <div class="token-info">
+            <div class="token-name">Text Primary</div>
+            <div class="token-hex">#101828</div>
+            <div class="token-var">--text</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#344054;"></div>
+          <div class="token-info">
+            <div class="token-name">Text Mid</div>
+            <div class="token-hex">#344054</div>
+            <div class="token-var">nav links, labels</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#475467;"></div>
+          <div class="token-info">
+            <div class="token-name">Text Sub</div>
+            <div class="token-hex">#475467</div>
+            <div class="token-var">lead, footer</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#667085;"></div>
+          <div class="token-info">
+            <div class="token-name">Muted</div>
+            <div class="token-hex">#667085</div>
+            <div class="token-var">--muted</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#146c2e;"></div>
+          <div class="token-info">
+            <div class="token-name">Green Text</div>
+            <div class="token-hex">#146c2e</div>
+            <div class="token-var">links, kickers</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Surface Palette -->
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Surface &amp; Border</p>
+      <div class="token-grid" style="margin-bottom:32px;">
+        <div class="token-card">
+          <div class="token-swatch" style="background:#e4e7ec;"></div>
+          <div class="token-info">
+            <div class="token-name">Line / Border</div>
+            <div class="token-hex">#e4e7ec</div>
+            <div class="token-var">--line</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#eefbf2;"></div>
+          <div class="token-info">
+            <div class="token-name">Green Surface</div>
+            <div class="token-hex">#eefbf2</div>
+            <div class="token-var">badge bg, tints</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#eef2f6;"></div>
+          <div class="token-info">
+            <div class="token-name">Pill Surface</div>
+            <div class="token-hex">#eef2f6</div>
+            <div class="token-var">pills, hover states</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#f8fafc;"></div>
+          <div class="token-info">
+            <div class="token-name">Notice Surface</div>
+            <div class="token-hex">#f8fafc</div>
+            <div class="token-var">notices, alt rows</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:#0b1220;"></div>
+          <div class="token-info">
+            <div class="token-name">Button Dark</div>
+            <div class="token-hex">#0b1220</div>
+            <div class="token-var">btn-primary text</div>
+          </div>
+        </div>
+        <div class="token-card">
+          <div class="token-swatch" style="background:rgba(139,92,246,.12);border:1px solid var(--line);"></div>
+          <div class="token-info">
+            <div class="token-name">Purple Tint</div>
+            <div class="token-hex">rgba(139,92,246,.12)</div>
+            <div class="token-var">hero gradient</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Usage Table -->
+      <table class="role-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Value</th>
+            <th>Used For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="role-swatch" style="background:#ffffff;border:1px solid #e4e7ec;"></span>--bg</td><td><code>#ffffff</code></td><td>Page background, card fill</td></tr>
+          <tr><td><span class="role-swatch" style="background:#f6f8fb;"></span>--bg-soft</td><td><code>#f6f8fb</code></td><td>Alternate section bg, metric tiles</td></tr>
+          <tr><td><span class="role-swatch" style="background:#0f172a;"></span>--bg-dark</td><td><code>#0f172a</code></td><td>CTA box, footer, dark panels</td></tr>
+          <tr><td><span class="role-swatch" style="background:#3ddc64;"></span>--green</td><td><code>#3ddc64</code></td><td>Primary CTA button fill, accent fills</td></tr>
+          <tr><td><span class="role-swatch" style="background:#22b34a;"></span>--green-dark</td><td><code>#22b34a</code></td><td>Brand wordmark, kickers, text links, hover states</td></tr>
+          <tr><td><span class="role-swatch" style="background:#8b5cf6;"></span>--purple</td><td><code>#8b5cf6</code></td><td>Secondary accent, hero gradient overlay</td></tr>
+          <tr><td><span class="role-swatch" style="background:#101828;"></span>--text</td><td><code>#101828</code></td><td>All body text, headings</td></tr>
+          <tr><td><span class="role-swatch" style="background:#667085;"></span>--muted</td><td><code>#667085</code></td><td>Secondary copy, card body, descriptions</td></tr>
+          <tr><td><span class="role-swatch" style="background:#e4e7ec;"></span>--line</td><td><code>#e4e7ec</code></td><td>Dividers, card borders, input borders</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- ════════ TYPOGRAPHY ════════ -->
+    <div class="ds-section" id="typography">
+      <div class="ds-section-title">Typography</div>
+
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:12px;">
+        <div style="font-size:22px;font-weight:900;color:var(--text);">Inter</div>
+        <div style="height:32px;width:1px;background:var(--line);"></div>
+        <div style="font-size:13px;color:var(--muted);">Primary typeface · System-native fallback stack · Weights 300 – 900</div>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <span style="background:var(--green-bg);color:var(--green-txt);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">Google Fonts</span>
+        </div>
+      </div>
+
+      <div class="type-stack">
+
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Display / H1</div>
+            <div class="type-spec">clamp(2.2rem, 5vw, 4.3rem)<br>weight 900<br>line-height 1.04<br>tracking −0.04em</div>
+          </div>
+          <div class="type-sample">
+            <div style="font-size:clamp(2.2rem, 5vw, 4.3rem);font-weight:900;line-height:1.04;letter-spacing:-.04em;color:var(--text);">Workforce<br><span style="color:var(--green-dark);">Simplified.</span></div>
+          </div>
+          <div><span class="type-tag">&lt;h1&gt;</span></div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Heading / H2</div>
+            <div class="type-spec">clamp(1.8rem, 3vw, 2.8rem)<br>weight 800<br>line-height 1.1<br>tracking −0.03em</div>
+          </div>
+          <div class="type-sample">
+            <div style="font-size:clamp(1.8rem, 3vw, 2.8rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--text);">Built for Australian Teams</div>
+          </div>
+          <div><span class="type-tag">&lt;h2&gt;</span></div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Subheading / H3</div>
+            <div class="type-spec">1.18rem<br>weight 700<br>line-height 1.3</div>
+          </div>
+          <div class="type-sample">
+            <div style="font-size:1.18rem;font-weight:700;line-height:1.3;color:var(--text);">Award-Compliant Payroll Automation</div>
+          </div>
+          <div><span class="type-tag">&lt;h3&gt;</span></div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Lead / Intro</div>
+            <div class="type-spec">clamp(1rem, 1.5vw, 1.16rem)<br>weight 400<br>color #475467<br>max-width 64ch</div>
+          </div>
+          <div class="type-sample">
+            <div style="font-size:clamp(1rem,1.5vw,1.16rem);color:#475467;max-width:500px;line-height:1.65;">The workforce management platform built for Australian security, cleaning, and labour-hire teams.</div>
+          </div>
+          <div><span class="type-tag">.lead</span></div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Body</div>
+            <div class="type-spec">1rem (16px)<br>weight 400<br>line-height 1.6<br>color #101828</div>
+          </div>
+          <div class="type-sample">
+            <div style="font-size:1rem;color:var(--text);line-height:1.6;max-width:440px;">nWorks connects your entire field operation — rostering, check-ins, patrol tracking, and payroll — in a single platform that works even without internet.</div>
+          </div>
+          <div><span class="type-tag">&lt;p&gt;</span></div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Card Body</div>
+            <div class="type-spec">0.95–1rem<br>weight 400<br>color #667085</div>
+          </div>
+          <div class="type-sample">
+            <div style="font-size:0.95rem;color:var(--muted);line-height:1.6;">Automate penalty rate calculations for the Security Industry Award and Cleaning Services Award — built in, not bolted on.</div>
+          </div>
+          <div><span class="type-tag">.muted</span></div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Kicker / Label</div>
+            <div class="type-spec">0.8rem<br>weight 800<br>uppercase<br>tracking 0.08em<br>color #22b34a</div>
+          </div>
+          <div class="type-sample">
+            <div class="kicker" style="margin:0;">Trusted by Operations Managers</div>
+          </div>
+          <div><span class="type-tag">.kicker</span></div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Brand Wordmark</div>
+            <div class="type-spec">1.4rem<br>weight 900<br>tracking −0.04em</div>
+          </div>
+          <div class="type-sample">
+            <div style="font-size:1.4rem;font-weight:900;letter-spacing:-.04em;color:var(--text);">n<span style="color:var(--green-dark);">Works</span></div>
+          </div>
+          <div><span class="type-tag">.brand</span></div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Small / Caption</div>
+            <div class="type-spec">0.8–0.86rem<br>weight 700–800<br>used in badges</div>
+          </div>
+          <div class="type-sample">
+            <div style="font-size:0.86rem;font-weight:800;color:var(--green-txt);">Australian Security Industry Award</div>
+          </div>
+          <div><span class="type-tag">small</span></div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ════════ SPACING ════════ -->
+    <div class="ds-section" id="spacing">
+      <div class="ds-section-title">Spacing Scale</div>
+      <div class="space-grid" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;">
+        <div class="space-row"><span class="space-label">4px</span><div class="space-bar-wrap"><div class="space-bar" style="width:4px;"></div></div><span class="space-px">0.25rem</span><span style="font-size:11px;color:var(--muted);">Icon gaps, tight insets</span></div>
+        <div class="space-row"><span class="space-label">8px</span><div class="space-bar-wrap"><div class="space-bar" style="width:8px;"></div></div><span class="space-px">0.5rem</span><span style="font-size:11px;color:var(--muted);">Badge inner gap, nav link gap</span></div>
+        <div class="space-row"><span class="space-label">10px</span><div class="space-bar-wrap"><div class="space-bar" style="width:10px;"></div></div><span class="space-px">0.625rem</span><span style="font-size:11px;color:var(--muted);">Pill padding, small gaps</span></div>
+        <div class="space-row"><span class="space-label">12px</span><div class="space-bar-wrap"><div class="space-bar" style="width:12px;"></div></div><span class="space-px">0.75rem</span><span style="font-size:11px;color:var(--muted);">Badge padding, inline elements</span></div>
+        <div class="space-row"><span class="space-label">14px</span><div class="space-bar-wrap"><div class="space-bar" style="width:14px;"></div></div><span class="space-px">0.875rem</span><span style="font-size:11px;color:var(--muted);">Button padding, grid gap (sm)</span></div>
+        <div class="space-row"><span class="space-label">16px</span><div class="space-bar-wrap"><div class="space-bar" style="width:16px;"></div></div><span class="space-px">1rem</span><span style="font-size:11px;color:var(--muted);">Nav gap, form margins</span></div>
+        <div class="space-row"><span class="space-label">18px</span><div class="space-bar-wrap"><div class="space-bar" style="width:18px;"></div></div><span class="space-px">1.125rem</span><span style="font-size:11px;color:var(--muted);">Metric tile padding</span></div>
+        <div class="space-row"><span class="space-label">22px</span><div class="space-bar-wrap"><div class="space-bar" style="width:22px;"></div></div><span class="space-px">1.375rem</span><span style="font-size:11px;color:var(--muted);">Grid gap (default)</span></div>
+        <div class="space-row"><span class="space-label">24px</span><div class="space-bar-wrap"><div class="space-bar" style="width:24px;"></div></div><span class="space-px">1.5rem</span><span style="font-size:11px;color:var(--muted);">Card padding, hero actions margin</span></div>
+        <div class="space-row"><span class="space-label">28px</span><div class="space-bar-wrap"><div class="space-bar" style="width:28px;"></div></div><span class="space-px">1.75rem</span><span style="font-size:11px;color:var(--muted);">Hero bottom padding</span></div>
+        <div class="space-row"><span class="space-label">32px</span><div class="space-bar-wrap"><div class="space-bar" style="width:32px;"></div></div><span class="space-px">2rem</span><span style="font-size:11px;color:var(--muted);">CTA box padding</span></div>
+        <div class="space-row"><span class="space-label">48px</span><div class="space-bar-wrap"><div class="space-bar" style="width:48px;"></div></div><span class="space-px">3rem</span><span style="font-size:11px;color:var(--muted);">Section padding (mobile)</span></div>
+        <div class="space-row"><span class="space-label">72px</span><div class="space-bar-wrap"><div class="space-bar" style="width:72px;"></div></div><span class="space-px">4.5rem</span><span style="font-size:11px;color:var(--muted);">Section padding (desktop)</span></div>
+        <div class="space-row"><span class="space-label">76px</span><div class="space-bar-wrap"><div class="space-bar" style="width:76px;"></div></div><span class="space-px">4.75rem</span><span style="font-size:11px;color:var(--muted);">Hero top padding</span></div>
+      </div>
+
+      <div style="margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Container Max Width</div>
+          <div style="font-size:14px;font-family:monospace;color:var(--text);">1160px <span style="color:var(--muted);">— var(--max)</span></div>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Nav Height</div>
+          <div style="font-size:14px;font-family:monospace;color:var(--text);">74px min-height</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ BORDER RADIUS ════════ -->
+    <div class="ds-section" id="radius">
+      <div class="ds-section-title">Border Radius</div>
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;">
+        <div class="radius-grid">
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:6px;"></div>
+            <div class="radius-label">XS</div>
+            <div class="radius-val">6px — tags, code</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:10px;"></div>
+            <div class="radius-label">SM</div>
+            <div class="radius-val">10–12px — skip, nav toggle</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:14px;"></div>
+            <div class="radius-label">MD</div>
+            <div class="radius-val">14–16px — notices, inputs</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:18px;"></div>
+            <div class="radius-label">LG</div>
+            <div class="radius-val">18px — metrics, form grid</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:22px;"></div>
+            <div class="radius-label">XL — Default</div>
+            <div class="radius-val">22px — var(--radius), all cards</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:28px;"></div>
+            <div class="radius-label">2XL</div>
+            <div class="radius-val">28px — CTA box</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:999px;width:72px;height:40px;margin-top:16px;margin-bottom:24px;"></div>
+            <div class="radius-label">Full</div>
+            <div class="radius-val">999px — buttons, pills, badges</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ SHADOWS ════════ -->
+    <div class="ds-section" id="shadows">
+      <div class="ds-section-title">Elevation &amp; Shadow</div>
+      <div style="background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:28px;">
+        <div class="shadow-grid">
+          <div class="shadow-item">
+            <div class="shadow-box" style="box-shadow:none;border:1px solid var(--line);"></div>
+            <div class="shadow-label">Flat / Level 0</div>
+            <div class="shadow-val">border: 1px solid #e4e7ec<br>No shadow</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-box" style="box-shadow:var(--shadow);"></div>
+            <div class="shadow-label">Default / Level 1</div>
+            <div class="shadow-val">0 10px 30px rgba(16,24,40,.08)<br>— all cards</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-box" style="box-shadow:0 10px 24px rgba(61,220,100,.26);background:var(--green);"></div>
+            <div class="shadow-label">Green Glow</div>
+            <div class="shadow-val">0 10px 24px rgba(61,220,100,.26)<br>— btn-primary hover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ BUTTONS ════════ -->
+    <div class="ds-section" id="buttons">
+      <div class="ds-section-title">Buttons</div>
+
+      <div class="comp-block">
+        <div class="comp-preview">
+          <a href="#" class="btn btn-primary">Get Started Free</a>
+          <a href="#" class="btn btn-ghost">Book a Demo</a>
+          <a href="#" class="btn btn-dark">Contact Sales</a>
+        </div>
+        <div class="comp-spec">
+          <div class="spec-item"><div class="spec-lbl">Height</div><div class="spec-val">48px min</div></div>
+          <div class="spec-item"><div class="spec-lbl">Padding</div><div class="spec-val">0 22px</div></div>
+          <div class="spec-item"><div class="spec-lbl">Radius</div><div class="spec-val">999px (full)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Weight</div><div class="spec-val">800</div></div>
+          <div class="spec-item"><div class="spec-lbl">Font size</div><div class="spec-val">15px (inherit)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Transition</div><div class="spec-val">.2s ease</div></div>
+        </div>
+      </div>
+
+      <div class="comp-block">
+        <div class="comp-preview">
+          <a href="#" class="btn btn-primary btn-sm">Small Primary</a>
+          <a href="#" class="btn btn-ghost btn-sm">Small Ghost</a>
+          <a href="#" class="btn btn-primary btn-lg">Large Primary</a>
+        </div>
+        <div class="comp-spec">
+          <div class="spec-item"><div class="spec-lbl">btn-sm height</div><div class="spec-val">38px</div></div>
+          <div class="spec-item"><div class="spec-lbl">btn-sm padding</div><div class="spec-val">0 16px</div></div>
+          <div class="spec-item"><div class="spec-lbl">btn-sm font</div><div class="spec-val">13px</div></div>
+          <div class="spec-item"><div class="spec-lbl">btn-lg height</div><div class="spec-val">56px</div></div>
+          <div class="spec-item"><div class="spec-lbl">btn-lg padding</div><div class="spec-val">0 32px</div></div>
+          <div class="spec-item"><div class="spec-lbl">btn-lg font</div><div class="spec-val">17px</div></div>
+        </div>
+      </div>
+
+      <div class="comp-block">
+        <div class="comp-preview dark">
+          <a href="#" class="btn btn-primary">Get Started Free</a>
+          <a href="#" class="btn" style="background:transparent;border-color:rgba(255,255,255,.2);color:#fff;">Book a Demo</a>
+        </div>
+        <div style="padding:12px 20px;font-size:12px;color:var(--muted);">Buttons on dark / CTA box backgrounds</div>
+      </div>
+
+      <table class="role-table" style="margin-top:14px;">
+        <thead><tr><th>Variant</th><th>Background</th><th>Text Color</th><th>Border</th><th>Hover</th></tr></thead>
+        <tbody>
+          <tr><td>btn-primary</td><td><code>#3ddc64</code></td><td><code>#0b1220</code></td><td><code>#3ddc64</code></td><td>translateY(-1px) + green glow shadow</td></tr>
+          <tr><td>btn-ghost</td><td><code>#ffffff</code></td><td><code>#101828</code></td><td><code>#e4e7ec</code></td><td><code>background: #f8fafc</code></td></tr>
+          <tr><td>btn-dark</td><td><code>#0f172a</code></td><td><code>#ffffff</code></td><td><code>#0f172a</code></td><td>Opacity lift</td></tr>
+          <tr><td>btn-ghost (on dark)</td><td>transparent</td><td><code>#ffffff</code></td><td>rgba(255,255,255,.2)</td><td>Subtle bg tint</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- ════════ BADGES & PILLS ════════ -->
+    <div class="ds-section" id="badges">
+      <div class="ds-section-title">Badges &amp; Pills</div>
+
+      <div class="comp-block">
+        <div class="comp-preview" style="gap:12px;flex-wrap:wrap;">
+          <div class="badge"><span class="dot"></span>Award Compliant</div>
+          <div class="badge"><span class="dot"></span>Offline Ready</div>
+          <span class="pill">Patrol Tracking</span>
+          <span class="pill">Xero Integration</span>
+          <span class="pill">Security</span>
+          <span class="trust-pill">ASIAL Member</span>
+          <span class="trust-pill">SOC 2 Compliant</span>
+          <span class="kicker" style="margin:0;">Most Popular</span>
+          <a href="#" class="text-link">Learn more →</a>
+        </div>
+        <div class="comp-spec">
+          <div class="spec-item"><div class="spec-lbl">Badge bg</div><div class="spec-val">#eefbf2</div></div>
+          <div class="spec-item"><div class="spec-lbl">Badge color</div><div class="spec-val">#146c2e</div></div>
+          <div class="spec-item"><div class="spec-lbl">Badge radius</div><div class="spec-val">999px</div></div>
+          <div class="spec-item"><div class="spec-lbl">Pill bg</div><div class="spec-val">#eef2f6</div></div>
+          <div class="spec-item"><div class="spec-lbl">Trust pill bg</div><div class="spec-val">#ffffff + border</div></div>
+          <div class="spec-item"><div class="spec-lbl">Dot size</div><div class="spec-val">8px</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ CARDS ════════ -->
+    <div class="ds-section" id="cards">
+      <div class="ds-section-title">Cards</div>
+
+      <div class="comp-block">
+        <div class="comp-preview" style="background:var(--bg-soft);align-items:flex-start;gap:20px;">
+          <!-- Standard card -->
+          <div class="card" style="flex:1;min-width:200px;">
+            <div class="icon-box">🛡️</div>
+            <h3 style="font-size:16px;margin-bottom:6px;">Patrol Tracking</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.55;">Native checkpoint scanning tied directly to the guard's timesheet and payroll record.</p>
+          </div>
+          <!-- Metric card -->
+          <div style="flex:1;min-width:180px;">
+            <div class="metric">
+              <strong>98%</strong>
+              <p>Clock-in compliance across all active sites.</p>
+            </div>
+          </div>
+          <!-- Hero card -->
+          <div class="card" style="flex:1;min-width:200px;background:var(--bg-soft);">
+            <div class="kicker">Security</div>
+            <h3 style="font-size:15px;margin-bottom:6px;">Guard Management</h3>
+            <ul style="padding-left:18px;margin:0;font-size:13px;color:var(--muted);">
+              <li style="margin-bottom:6px;">Offline patrol scanning</li>
+              <li style="margin-bottom:6px;">Award penalty automation</li>
+              <li>Incident report forms</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-spec">
+          <div class="spec-item"><div class="spec-lbl">Background</div><div class="spec-val">#ffffff</div></div>
+          <div class="spec-item"><div class="spec-lbl">Border</div><div class="spec-val">1px solid rgba(16,24,40,.06)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Border Radius</div><div class="spec-val">22px (--radius)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Padding</div><div class="spec-val">24px</div></div>
+          <div class="spec-item"><div class="spec-lbl">Shadow</div><div class="spec-val">0 10px 30px rgba(16,24,40,.08)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Metric radius</div><div class="spec-val">18px, bg: #f6f8fb</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ FORMS ════════ -->
+    <div class="ds-section" id="forms">
+      <div class="ds-section-title">Forms</div>
+
+      <div class="comp-block">
+        <div class="comp-preview" style="flex-direction:column;align-items:stretch;max-width:520px;gap:18px;">
+          <div>
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" placeholder="James Nguyen" />
+          </div>
+          <div>
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="james@acmesecurity.com.au" />
+          </div>
+          <div>
+            <label class="form-label">Message</label>
+            <textarea class="form-input" rows="3" placeholder="Tell us about your business..."></textarea>
+          </div>
+          <div class="notice">We'll get back to you within 1 business day. Australian-based support only.</div>
+          <a href="#" class="btn btn-primary" style="align-self:flex-start;">Send Message</a>
+        </div>
+        <div class="comp-spec" style="margin-top:0;">
+          <div class="spec-item"><div class="spec-lbl">Input padding</div><div class="spec-val">14px 16px</div></div>
+          <div class="spec-item"><div class="spec-lbl">Input radius</div><div class="spec-val">16px</div></div>
+          <div class="spec-item"><div class="spec-lbl">Border</div><div class="spec-val">1px solid #e4e7ec</div></div>
+          <div class="spec-item"><div class="spec-lbl">Focus border</div><div class="spec-val">#22b34a</div></div>
+          <div class="spec-item"><div class="spec-lbl">Label weight</div><div class="spec-val">700</div></div>
+          <div class="spec-item"><div class="spec-lbl">Notice radius</div><div class="spec-val">14px</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ NAVIGATION ════════ -->
+    <div class="ds-section" id="nav-comp">
+      <div class="ds-section-title">Navigation</div>
+
+      <div class="comp-block">
+        <div class="comp-preview" style="flex-direction:column;align-items:stretch;gap:0;padding:20px;">
+          <div class="demo-nav">
+            <div class="demo-brand">n<span>Works</span></div>
+            <div class="demo-links">
+              <span class="demo-link">Features</span>
+              <span class="demo-link">Pricing</span>
+              <span class="demo-link">About</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <a href="#" class="btn btn-ghost btn-sm">Sign in</a>
+              <a href="#" class="btn btn-primary btn-sm">Get Started</a>
+            </div>
+          </div>
+        </div>
+        <div class="comp-spec">
+          <div class="spec-item"><div class="spec-lbl">Min height</div><div class="spec-val">74px</div></div>
+          <div class="spec-item"><div class="spec-lbl">Background</div><div class="spec-val">rgba(255,255,255,.92)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Backdrop</div><div class="spec-val">blur(14px)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Border bottom</div><div class="spec-val">1px solid rgba(16,24,40,.06)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Position</div><div class="spec-val">sticky top: 0, z: 100</div></div>
+          <div class="spec-item"><div class="spec-lbl">Link hover bg</div><div class="spec-val">#eef2f6</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ CTA BOX ════════ -->
+    <div class="ds-section" id="cta">
+      <div class="ds-section-title">CTA Box</div>
+
+      <div class="comp-block">
+        <div class="comp-preview" style="background:var(--bg-soft);">
+          <div class="cta-box" style="flex:1;">
+            <div class="kicker" style="color:#6ef79b;">Get Started Today</div>
+            <h2 style="font-size:1.8rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#fff;margin:0 0 8px;">Ready to streamline your workforce?</h2>
+            <p>Join operations managers across Australia who've already made the switch to nWorks.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="#" class="btn btn-primary btn-sm">Start Free Trial</a>
+              <a href="#" class="btn btn-sm cta-box-ghost" style="background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;">Book a Demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="comp-spec">
+          <div class="spec-item"><div class="spec-lbl">Background</div><div class="spec-val">linear-gradient(135deg, #0f172a, #111827 58%, #1f2937)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Radius</div><div class="spec-val">28px</div></div>
+          <div class="spec-item"><div class="spec-lbl">Padding</div><div class="spec-val">32px</div></div>
+          <div class="spec-item"><div class="spec-lbl">Body text</div><div class="spec-val">rgba(255,255,255,.8)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Ghost border</div><div class="spec-val">rgba(255,255,255,.2)</div></div>
+          <div class="spec-item"><div class="spec-lbl">Kicker color</div><div class="spec-val">#6ef79b (light green)</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ HERO SECTION ════════ -->
+    <div class="ds-section" id="hero">
+      <div class="ds-section-title">Hero Section Pattern</div>
+
+      <div class="comp-block">
+        <div class="comp-preview" style="flex-direction:column;align-items:stretch;padding:0;">
+          <div class="demo-hero">
+            <div class="badge" style="margin-bottom:16px;"><span class="dot"></span>Built for Australian Teams</div>
+            <h1 class="demo-hero" style="font-size:clamp(2rem,5vw,3.6rem);line-height:1.04;letter-spacing:-.04em;color:var(--text);margin:0 0 18px;">Workforce Management<br>for Security &amp; Cleaning</h1>
+            <p style="font-size:clamp(1rem,1.5vw,1.16rem);color:#475467;max-width:520px;margin:0 0 24px;">The only platform with native patrol tracking, offline check-ins, and built-in Australian Award compliance — all in one place.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="#" class="btn btn-primary">Start Free Trial</a>
+              <a href="#" class="btn btn-ghost">See How It Works</a>
+            </div>
+          </div>
+        </div>
+        <div class="comp-spec">
+          <div class="spec-item"><div class="spec-lbl">Padding</div><div class="spec-val">76px 0 48px (desktop)</div></div>
+          <div class="spec-item"><div class="spec-lbl">BG gradient top-right</div><div class="spec-val">rgba(139,92,246,.12) — purple</div></div>
+          <div class="spec-item"><div class="spec-lbl">BG gradient top-left</div><div class="spec-val">rgba(61,220,100,.16) — green</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ GRID PATTERNS ════════ -->
+    <div class="ds-section" id="grid-patterns">
+      <div class="ds-section-title">Grid Patterns</div>
+
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">4-Column Feature Grid</p>
+      <div class="demo-grid-4" style="margin-bottom:24px;">
+        <div class="demo-card">
+          <div class="icon-box">📍</div>
+          <h3>GPS Patrol</h3>
+          <p>Real-time checkpoint verification with payroll linkage.</p>
+        </div>
+        <div class="demo-card">
+          <div class="icon-box">📶</div>
+          <h3>Offline Mode</h3>
+          <p>Full workflow in zero-signal environments.</p>
+        </div>
+        <div class="demo-card">
+          <div class="icon-box">⚖️</div>
+          <h3>Award Compliance</h3>
+          <p>Security, Cleaning and Labour Hire Awards built in.</p>
+        </div>
+        <div class="demo-card">
+          <div class="icon-box">🔗</div>
+          <h3>Xero Integration</h3>
+          <p>Direct payroll export with full audit trail.</p>
+        </div>
+      </div>
+
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">3-Column Grid</p>
+      <div class="demo-grid-3">
+        <div class="demo-card">
+          <div class="kicker">Security</div>
+          <h3>Guard Management</h3>
+          <p>Patrol logs, incident reports, and certification tracking for security teams.</p>
+        </div>
+        <div class="demo-card">
+          <div class="kicker">Cleaning</div>
+          <h3>Site Verification</h3>
+          <p>Geo-verified check-ins and digital site audits that prove the work was done.</p>
+        </div>
+        <div class="demo-card">
+          <div class="kicker">Labour Hire</div>
+          <h3>Casual Pool Management</h3>
+          <p>Multi-site Award calculations and compliance tracking across a casual workforce.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════ FAQ ════════ -->
+    <div class="ds-section" id="faq">
+      <div class="ds-section-title">FAQ Pattern</div>
+
+      <div class="comp-block">
+        <div class="comp-preview" style="flex-direction:column;align-items:stretch;padding:24px 28px;">
+          <details open style="border-top:1px solid var(--line);padding:16px 0;">
+            <summary class="faq-summary">Does nWorks work without internet?</summary>
+            <div class="faq-body">Yes — nWorks was built from the ground up for offline environments. Guards can check in, scan patrol checkpoints, and submit incident reports without any signal. Everything syncs automatically when connectivity is restored.</div>
+          </details>
+          <details style="border-top:1px solid var(--line);padding:16px 0;">
+            <summary class="faq-summary">Which Australian Modern Awards does nWorks support?</summary>
+            <div class="faq-body">nWorks comes pre-loaded with the Security Industry Award, Cleaning Services Award, and Labour Hire Award — including all overtime triggers, split shift provisions, penalty rates, and allowances.</div>
+          </details>
+          <details style="border-top:1px solid var(--line);padding:16px 0;">
+            <summary class="faq-summary">Can clients see their patrol logs and site reports?</summary>
+            <div class="faq-body">A read-only client portal is on the roadmap. Currently, patrol logs and audit reports can be exported and emailed directly from the platform.</div>
+          </details>
+        </div>
+        <div class="comp-spec">
+          <div class="spec-item"><div class="spec-lbl">Item border</div><div class="spec-val">border-top: 1px solid #e4e7ec</div></div>
+          <div class="spec-item"><div class="spec-lbl">Summary weight</div><div class="spec-val">800</div></div>
+          <div class="spec-item"><div class="spec-lbl">Body color</div><div class="spec-val">#667085 — --muted</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <div style="border-top:1px solid var(--line);padding:28px 0 8px;margin-top:32px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-size:13px;font-weight:900;letter-spacing:-.04em;color:var(--text);">n<span style="color:var(--green-dark);">Works</span> Design System</div>
+      <div style="font-size:12px;color:var(--muted);">Tokens extracted from nworks.online · May 2026</div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
